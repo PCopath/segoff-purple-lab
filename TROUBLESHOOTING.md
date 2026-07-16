@@ -25,16 +25,20 @@ Bunlar rehberde/Discord'da geçmişte yaşanmış; muhtemelen bizde de çıkar. 
 Ağ yöneticisinden veya `nmcli` / `ip addr` ile.
 **Durum:** ⏳ Faz 1'de ele alınacak.
 
-### #K2 — GoPhish apt kurulumunda repo/keyring hatası   [Faz 1]
-**Belirti:** `sudo apt install gophish` → repo imza/anahtar hatası.
-**Neden:** Kali archive keyring eskimiş.
-**Çözüm:**
+### #K2 — GoPhish apt kurulumunda repo/keyring hatası   [Faz 1]  ✅ YAŞANDI (2026-07-16)
+**Belirti:** `sudo apt-get update` →
+`NO_PUBKEY ED65462EC8D5E4C5` + `GPG error: kali-rolling InRelease`. Ardından `apt install gophish`
+eski sürümü çekmeye çalıştı → `404 Not Found ... gophish_0.12.1-0kali3+b1_amd64.deb`.
+**Neden:** Kali archive imza anahtarı (keyring) eskimiş → index güncellenmiyor → apt eski/silinmiş
+paket sürümünü istiyor (404 aslında keyring sorununun türevi).
+**Çözüm (uygulandı, işe yaradı):**
 ```bash
 sudo wget https://archive.kali.org/archive-keyring.gpg -O /usr/share/keyrings/kali-archive-keyring.gpg
-sudo nano /etc/apt/sources.list   # kali-rolling satırı doğru mu
-sudo apt-get update && sudo apt install gophish -y
+sudo apt-get update          # artık NO_PUBKEY yok; taze index (gophish 0.12.1-0kali5)
+sudo apt-get install -y gophish
 ```
-**Durum:** ⏳ Faz 1.
+Sonuç: `gophish 0.12.1-0kali5` kuruldu (`/usr/bin/gophish`, config `/etc/gophish/config.json`).
+**Durum:** ✅ Çözüldü.
 
 ### #K3 — Windows ping'e cevap vermiyor   [Faz 1]
 **Belirti:** Kali'den `ping 192.168.4.153` cevapsız.
@@ -70,6 +74,38 @@ SIEM'de `systemctl status elasticsearch kibana`. Ajan yoksa Fleet'ten kurulum ko
 
 ## Yaşanan hatalar (kronolojik)
 
-<!-- Gerçek hatalar buraya eklenecek. Henüz yok. -->
+### #L1 — GoPhish keyring/404 (Faz 1)  ✅
+Yukarıdaki **#K2**'nin gerçekleşmiş hâli — detay orada. Keyring yenileme çözdü.
 
-_(Şimdilik boş — VM'ler açıldıkça dolacak.)_
+### #L2 — Kurbanda Office/Excel YOK   [Faz 1 → Faz 2 blokeri]  ⛔ AÇIK KARAR
+**Belirti:** Kurban VM'de (192.168.4.153) Excel/Word/Office bulunamadı.
+- `HKLM\SOFTWARE\Microsoft\Office` boş; App Paths yok; dosya sisteminde EXCEL/WINWORD yok;
+  LibreOffice yok. Sadece **OneNote (Store)** + Office Hub stub var.
+**Neden:** Rehber "Office 2016 kurulu" varsayıyordu ama bu VM'de kurulu değil.
+**Etki:** Klasik `.xlsm` makro ile initial access (T1566.001) ve ana Kibana kuralı
+(`EXCEL.EXE → explorer.exe`) bu hâliyle çalışmaz.
+**Seçenekler:** (A) MS Office kur (rehberle birebir), (B) initial access'i Office'siz vektöre
+çevir (`.hta`/`.lnk`/`.js` → PowerShell; aynı T1566.001+T1204.002+T1059.001, Kibana kuralını yeni
+parent-child'e uyarla), (C) LibreOffice (VBA değil, zayıf eşleşme).
+**Durum:** ⛔ Kullanıcı kararı bekleniyor (Faz 2 başlamadan).
+
+### #L3 — Defender Tamper Protection AÇIK   [Faz 2 notu]  ⚠️
+**Belirti:** `Get-MpComputerStatus`: `RealTimeProtectionEnabled=True`, `IsTamperProtected=True`.
+**Etki:** Rehberin 5.5 adımı `Set-MpPreference -DisableRealtimeMonitoring $true` **Tamper Protection
+tarafından ENGELLENİR** (komut hata verir/etkisiz kalır).
+**Çözüm/plan:** (a) AV evasion'ı **obfuscation** (T1027) ile göster (Defender'ı kapatmaya çalışmadan),
+VEYA (b) Tamper Protection'ı GUI'den kapat (Windows Security > Virus & threat protection settings),
+sonra disable komutunu göster. Aslında bu **iyi bir savunma hikayesi**: "Tamper Protection disable
+tekniğini durdurdu" → raporda önlem olarak vurgula.
+**Durum:** ⚠️ Faz 2 / Faz 5'te ele alınacak.
+
+### #L4 — vmrun guest exec tuzakları   [tüm fazlar / otomasyon notu]  ✅
+**Belirti:** `runProgramInGuest` ile inline karmaşık komutlar exit 2/1 veriyor, çıktı dosyası oluşmuyor.
+**Neden/çözüm:**
+- Karmaşık shell komutunu **inline geçme**; script dosyasını guest'e kopyala, öyle çalıştır
+  (Kali: `.sh` + `bash`; Windows: `.ps1`'i bir `.bat` içinden `powershell -File` ile çağır).
+- PowerShell'de `if {} else {} | Out-File` = parse hatası ("empty pipe element"); önce değişkene ata,
+  sonra yaz.
+- `test` kullanıcısı `C:\Windows\Temp`'e yazamadı → çıktıyı `C:\Users\test\` altına al.
+- `test` kullanıcısı **local admin ve High integrity** çalışıyor → vmrun ile elevated komut mümkün.
+**Durum:** ✅ Kalıp oturdu (bkz. `scripts/` ileride).

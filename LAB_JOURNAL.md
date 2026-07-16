@@ -82,4 +82,30 @@ Kayıt formatı:
 
 ---
 
+## 2026-07-16 — Oturum 1 (devam): Kali .155 + GoPhish + kurban durumu
+**Faz:** 1 · **Araç:** vmrun guest automation (host'tan headless orkestrasyon)
+
+### Yapılanlar & sonuçlar
+- **Kali IP → statik 192.168.4.155** (nmcli "Wired connection 1"). Guest içi doğrulandı; internet+DNS+.152 OK.
+  - Not: Kali DHCP'de **.154** ile açıldı (rehberin "çakışma .152" uyarısı bizde olmadı); .155'e sabitlendi.
+  - Kali hostname: `kali-purple-caldera-mciber` (isimde "caldera" geçse de bu bizim saldırgan VM'imiz;
+    msfconsole+msfvenom var, doğru makine).
+- **GoPhish kuruldu** — ama önce keyring hatası (bkz. TROUBLESHOOTING **#K2/#L1**). Keyring yenileyince
+  `gophish 0.12.1-0kali5` kuruldu. Config `listen_url` → `0.0.0.0:3333` yapıldı, servis `active`.
+  - **Panel:** `https://192.168.4.155:3333` (HTTPS, self-signed) · giriş **admin / kali-gophish**
+    (Kali paket varsayılanı — **ilk girişte değiştir**). Portlar: 3333 (admin), 80 (phish).
+- **Kurban (.153) durumu** (vmrun, `test` = local admin/High integrity):
+  - Elastic Agent: **Running** ✅ · Sysmon64: **Running** ✅ (winlog event_id:1 zenginliği var)
+  - Defender: **RealTimeProtection=ON, TamperProtection=ON** → 5.5 disable adımı engellenir (bkz. **#L3**)
+  - **Office/Excel YOK** ⛔ (sadece OneNote) → klasik `.xlsm` makro vektörü çalışmaz (bkz. **#L2**) → KARAR gerekiyor.
+- vmrun guest exec kalıbı oturdu (script-kopyala-çalıştır); tuzaklar **#L4**'te.
+
+### Durum / sırada
+- ✅ Faz 1 çoğu tamam: ağ, 3 VM (.152/.153/.155), snapshot, GoPhish, Metasploit, agent+sysmon.
+- ⛔ **Bloker:** kurbanda Office yok → initial-access vektörü kararı (A: Office kur / B: .hta-.lnk pivot / C: LibreOffice).
+- ⬜ Kullanıcının yapacağı doğrulamalar: Kibana Discover'da .153 logları; GoPhish paneline giriş + şifre değiştir.
+
+### Kanıt (alınacak)
+- `evidence/setup/`: Kali .155 (`ip a`), GoPhish panel + login, Kibana Discover logs-*, msfconsole.
+
 <!-- Yeni oturumları buraya ekle. -->

@@ -18,17 +18,19 @@ Faz 1: Lab kurulumu ──► Faz 2: Saldırı ──► Faz 3+4: Tespit ──�
 
 ---
 
-## Faz 1 — Lab kurulumu  ⬜
+## Faz 1 — Lab kurulumu  🔄 (çoğu tamam; 1 bloker)
 **Playbook:** `docs/01-lab-setup.md` · **Rapor bölümü:** Setup do Laboratório
-- [ ] VMware ağı Host-only 192.168.4.0/24 (VMnet1) ayarlandı
-- [ ] 3 VM bu ağa bağlandı ve açıldı
-- [ ] Saldırgan Kali IP'si .155'e çekildi (çakışma çözüldü)
-- [ ] `ping` testleri OK (Kali↔Windows↔Kibana birbirini görüyor)
-- [ ] Windows kurbanda **`temiz-baslangic` snapshot** alındı
-- [ ] Elastic Agent healthy, Kibana Discover'da Windows logları görünüyor
-- [ ] GoPhish kuruldu ve panel açılıyor
-- [ ] Metasploit çalışıyor (`msfconsole -q`)
-- **Kanıt:** `evidence/setup/` (ip a, ipconfig, ping, Kibana açılış, Fleet enrolled agent, GoPhish panel)
+- [x] Ağ: NAT/VMnet8 = 192.168.4.0/24 (rehberdeki Host-only adımı gereksiz — zaten doğru subnet+internet)
+- [x] 3 VM açıldı (Elastic .152, Windows .153, Kali .155)
+- [x] Saldırgan Kali IP'si .155'e çekildi (DHCP .154 → statik .155; beklenen .152 çakışması olmadı)
+- [x] Kali → .152 (Elastic) + internet ping OK. (Kali → .153 Windows ICMP Firewall'a takılıyor; #K3, saldırı için gerekli değil)
+- [x] Windows kurbanda **`temiz-baslangic` snapshot** alındı (vmrun)
+- [x] Elastic Agent **Running** + Sysmon64 **Running** (kurban); Kibana Discover doğrulaması → kullanıcı yapacak
+- [x] GoPhish kuruldu (keyring fix sonrası) ve panel açılıyor: `https://192.168.4.155:3333` (admin/kali-gophish)
+- [x] Metasploit mevcut (`/usr/bin/msfconsole`, `msfvenom`)
+- [ ] ⛔ **BLOKER:** Kurbanda **Office/Excel yok** → initial-access vektörü kararı (bkz. `TROUBLESHOOTING #L2`)
+- [ ] ⚠️ Defender Tamper Protection AÇIK → 5.5 disable adımı engellenir (bkz. `#L3`)
+- **Kanıt:** `evidence/setup/` (ip a, ping, Kibana Discover, GoPhish panel, msfconsole)
 
 ## Faz 2 — Red Team (saldırı)  ⬜
 **Playbook:** `docs/02-red-team.md` · **Rapor bölümü:** Descrição do ataque
