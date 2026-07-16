@@ -201,4 +201,27 @@ Kayıt formatı:
 - Shell'i kullan (whoami/hostname) → sonra **5.6 Meterpreter'a yükseltme** + **5.7 hashdump** (Metasploit).
 - Kanıt: `evidence/red/` — nc bağlantı ekranı, whoami çıktısı alınacak.
 
+## 2026-07-16 — Oturum 2 (devam): 5.6 Meterpreter denemesi → Defender yakaladı (evasão do AV)
+**Faz:** 2 · **Sonuç:** ham reverse.exe yakalandı = ödevin "evasão do antivírus" anı
+
+### Ne oldu
+- Kali'de `msfconsole` multi/handler (9001) başlatıldı. `PS>` shell'inden `reverse.exe` (:8000) indirilip
+  `Start-Process` ile çalıştırıldı.
+- **Defender iki katmanda yakaladı** (kanıt: images `153336/153430/153455/sa.png`):
+  - İmza: **`Trojan:Win64/Meterpreter.AMTB`** → `C:\Users\test\AppData\Local\Temp\reverse.exe` **karantina**.
+  - Davranış: **`Behavior:Win32/Meterpreter.gen!A`** → powershell (pid 6536) **removed**.
+- Yan etki: Defender o powershell'i öldürünce **initial-access nc shell'i de düştü**. Meterpreter açılmadı.
+
+### Anlamı (rapor)
+- **Red Team §5.5 (evasão do antivírus):** ham msfvenom payload'ı imza+davranışla yakalanır → atlatma gerekir.
+- **Blue Team (deteção):** Defender çift-katman tespiti; tehdit adları + karantina/removed kanıtı.
+- ⚠️ Not: **Tamper Protection AÇIK** → `Set-MpPreference` ile Defender kapatılamaz (#L3).
+
+### Sırada (KARAR gerekiyor)
+Meterpreter'ı çalıştırmak için yol seçimi:
+- (A) **Shellter** ile Meterpreter'ı meşru bir PE'ye (putty.exe) enjekte → imza atlatma denemesi (rehber yöntemi).
+- (B) **Defender'ı elle kapat** (Windows Security GUI: Tamper Protection + Real-time OFF) → reverse.exe çalışsın
+  → Meterpreter → 5.7 hashdump/5.8 persistence tamamlansın. Rapora "gerçek senaryoda evasion" olarak yaz.
+- (C) İkisi birden: evasion'ı göster (A) + post-exploitation'ı tamamla (B). **En dolu rapor bu.**
+
 <!-- Yeni oturumları buraya ekle. -->

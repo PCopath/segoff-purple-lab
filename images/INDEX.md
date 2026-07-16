@@ -14,6 +14,21 @@ Raporda her görüntüyü ilgili bölüme koy; altına 1-2 cümle + MITRE etiket
 | `...152210.png` | nc: `whoami` → `desktop-marie3n\test` | §5.4/§5.7 · shell interaktif | ✅ İyi |
 | `...152235.png` | nc: `whoami` + `hostname` + `ipconfig` (192.168.4.153) | §5.4/§5.7 · recon | ✅ Çok iyi (152210'un daha tam hâli) |
 
+## 5.6 Meterpreter denemesi + AV tespiti (2. parti)
+
+| Dosya (saat) | Ne gösteriyor | Rapor bölümü / MITRE | Durum |
+|--------------|---------------|----------------------|-------|
+| `...153210.png` | Kali `msfconsole` multi/handler başladı (9001) | §5.6 · Meterpreter dinleyici | ✅ İyi |
+| `...153254.png` | `PS>` shell: `Invoke-WebRequest reverse.exe` + `Start-Process` → shell düştü | §5.6 · payload indirme denemesi (T1105) | ✅ İyi |
+| `...153336.png` | Windows Security bildirimi: **"Threats found"** | §5.5 evasão · Blue Team deteção | ✅ İyi |
+| `...153430.png` | Protection history: **Threat blocked + quarantined (Severe)** | §5.5 · Blue Team | ✅ Çok iyi |
+| `...153455.png` | Detay: **`Trojan:Win64/Meterpreter.AMTB`** karantina, dosya `...\Temp\reverse.exe` | §5.5 · **imza tespiti** | ✅ **Altın kanıt** |
+| `sa.png` | Detay: **`Behavior:Win32/Meterpreter.gen!A`** removed, powershell pid 6536 | §5.5 · **davranışsal tespit** | ✅ **Altın kanıt** |
+
+> 📌 **Rapor için kritik**: Bu tespitler hem "neden AV evasion gerekli"yi (Red Team §5.5) hem de
+> Defender'ın çift-katman tespitini (Blue Team) kanıtlıyor. Tespit adları: `Trojan:Win64/Meterpreter.AMTB`
+> (imza), `Behavior:Win32/Meterpreter.gen!A` (davranış).
+
 ## Hâlâ eksik (ilerledikçe çekilecek)
 - [ ] §5.2 Payload: `msfvenom` komutu + `sh.ps1` + `python3 -m http.server 8000`
 - [ ] §5.3 GoPhish kampanyası (Delivery kanıtı: Sent/Opened/Clicked)
