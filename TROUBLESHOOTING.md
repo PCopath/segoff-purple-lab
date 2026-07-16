@@ -117,6 +117,16 @@ En son sürüm URL'i documentfoundation stable listesinden alındı (26.2.4).
 işlem bitiminde ayrı bir doğrulama komutu çalıştır.
 **Durum:** ✅ Kurulum tamamlanmış.
 
+### #L7 — Host restart/suspend sonrası Windows "açılmamış" (boş ekran)   [operasyonel]  ✅
+**Belirti:** Host suspend edilip yeniden başlatılınca Windows VM açılmamış gibi görünüyor (siyah/boş pencere).
+**Gerçek:** VM'ler suspend'den geri geldi ve **çalışıyor** — `vmrun list` 3 VM, Windows `getGuestIPAddress`
+= .153, `test` oturumu Active. Kali .155 + GoPhish `active` (pid korunmuş). Sadece **VMware konsol ekranı uykuda**.
+- `vmrun captureScreen` 69 byte (boş) döndü = display framebuffer uykuda/render edilmemiş (OS ayakta).
+**Çözüm:** VMware Workstation'da Windows VM sekmesini/konsolunu aç → konsol içine **tıkla + bir tuşa bas
+veya fareyi oynat** → ekran uyanır. Gerekirse VM menüsü > **Send Ctrl+Alt+Del**.
+**Önleme (sunum günü):** VM'leri suspend yerine açık bırak; ya da erken aç ve konsolları uyandır.
+**Durum:** ✅ Anlaşıldı (veri/servis kaybı yok).
+
 ### #L4 — vmrun guest exec tuzakları   [tüm fazlar / otomasyon notu]  ✅
 **Belirti:** `runProgramInGuest` ile inline karmaşık komutlar exit 2/1 veriyor, çıktı dosyası oluşmuyor.
 **Neden/çözüm:**
