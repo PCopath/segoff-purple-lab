@@ -12,10 +12,18 @@ dışarıya çıkışa genelde izin verir. Bu yüzden reverse shell firewall'u a
 `explorer.exe` / `notepad.exe` gibi kalıcı bir sürece taşınınca oturum **daha dayanıklı ve gizli**
 olur (T1055 Process Injection mantığı).
 
-### S: `winlog.event_id:1 and process.name:explorer.exe and process.parent.name:EXCEL.EXE` kuralı neden işe yarıyor?
-Normal kullanımda **EXCEL.EXE asla explorer.exe doğurmaz**. Bu parent-child ilişkisi neredeyse
-yalnızca bir makronun kod çalıştırmasıyla oluşur → **yüksek isabet, düşük yanlış-pozitif**.
-T1566.001'in tipik davranışsal imzası.
+### S: `winlog.event_id:1 and process.name:powershell.exe and process.parent.name:soffice.bin` kuralı neden işe yarıyor?
+Normal kullanımda **LibreOffice (soffice.bin) asla powershell.exe doğurmaz**. Bu parent-child
+ilişkisi neredeyse yalnızca bir makronun kod çalıştırmasıyla oluşur → **yüksek isabet, düşük
+yanlış-pozitif**. T1566.001'in tipik davranışsal imzası. (MS Office olsaydı aynı mantık:
+`EXCEL.EXE → explorer.exe/powershell.exe`.)
+
+### S: Kurbanda Office yoktu, LibreOffice kullandın — saldırı hâlâ geçerli mi?
+Evet. T1566.001 "Spearphishing **Attachment**" herhangi bir zararlı ek demek; Office makrosu sadece
+en yaygın örneği. LibreOffice Calc makrosu da aynı üç tekniği tetikler: **T1566.001** (ek),
+**T1204.002** (kullanıcı "Enable Macros"a basar), **T1059.001** (PowerShell). Davranışsal tespit de
+aynı kalır, sadece parent süreç `soffice.bin`. Ayrıca payload `-EncodedCommand` (base64) kullandı →
+**T1027** obfuscation, ama bu da `-enc` imzasıyla kolayca yakalanır.
 
 ### S: Saldırgan Defender'ı kapattı; bunu nasıl fark ederiz?
 Windows Defender Operational log'unda **Event ID 5001/5007**, veya `Get-MpComputerStatus`'ta

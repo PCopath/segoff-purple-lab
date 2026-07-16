@@ -15,8 +15,8 @@ zamanına ayarla. Sorguları sırayla dene; **her birinin ekran görüntüsünü
 
 | Aşama (MITRE) | KQL sorgusu | Ne bulur |
 |----------------|-------------|----------|
-| Phishing makro (T1566.001) | `winlog.event_id:1 and process.name:explorer.exe and process.parent.name:EXCEL.EXE` | Excel'in explorer doğurması |
-| PowerShell exec (T1059.001) | `process.name:powershell.exe and process.command_line:*Hidden*` | Gizli PowerShell |
+| Phishing makro (T1566.001) | `winlog.event_id:1 and process.name:powershell.exe and process.parent.name:soffice.bin` | LibreOffice'in powershell doğurması (makro) |
+| PowerShell exec (T1059.001) | `process.name:powershell.exe and (process.command_line:*Hidden* or process.command_line:*EncodedCommand*)` | Gizli / base64 (-enc) PowerShell |
 | C2 bağlantısı | `destination.port:9001 or destination.port:4443` | Reverse shell trafiği |
 | Payload indirme (T1105) | `process.command_line:*Invoke-WebRequest* or process.command_line:*DownloadString*` | reverse.exe/abc.ps1 çekme |
 | Scheduled Task (T1053.005) | `process.name:powershell.exe and process.command_line:*Register-ScheduledTask*` | Persistence |
@@ -36,13 +36,14 @@ Ana kural: **phishing makro tespiti (T1566.001)**.
 4. **Index patterns:** varsayılanları bırak (`logs-*`, `winlogbeat-*`, `endgame-*`).
 5. **Custom query:**
    ```
-   winlog.event_id: 1 and process.name: explorer.exe and process.parent.name: EXCEL.EXE
+   winlog.event_id: 1 and process.name: powershell.exe and process.parent.name: soffice.bin
    ```
-   (Bir süreç oluştu (event_id 1), adı explorer.exe ve onu EXCEL.EXE başlattı — makronun çok tipik, nadir izi.)
+   (event_id 1, adı powershell.exe ve onu **soffice.bin** (LibreOffice) başlattı — makronun çok tipik,
+   nadir izi. Office olsaydı: `process.name: explorer.exe ... process.parent.name: EXCEL.EXE`.)
 6. **Continue.**
 7. **About rule:**
    - Name: `T1566.001 - Phishing Spearphishing Attachment`
-   - Description: `Deteção de execução de macro maliciosa: EXCEL.EXE cria explorer.exe`
+   - Description: `Deteção de execução de macro maliciosa: soffice.bin (LibreOffice) cria powershell.exe`
    - Severity: **High** · Risk score: **73**
 8. **Advanced > MITRE ATT&CK:** Tactic = Initial Access (TA0001), Technique = Phishing (T1566),
    Sub-technique = Spearphishing Attachment (T1566.001).

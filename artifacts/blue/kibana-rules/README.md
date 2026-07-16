@@ -10,9 +10,9 @@ Aşağıdaki 3 kuralı oluştur (en az 1 zorunlu; 3'ü coverage'ı zenginleştir
 |------|-------|
 | Rule type | Custom query |
 | Index | `logs-*`, `winlogbeat-*` (varsayılan) |
-| Query | `winlog.event_id: 1 and process.name: explorer.exe and process.parent.name: EXCEL.EXE` |
+| Query | `winlog.event_id: 1 and process.name: powershell.exe and process.parent.name: soffice.bin` |
 | Name | `T1566.001 - Phishing Spearphishing Attachment` |
-| Description | `Deteção de execução de macro maliciosa: EXCEL.EXE cria explorer.exe` |
+| Description | `Deteção de macro maliciosa: soffice.bin (LibreOffice) cria powershell.exe` |
 | Severity | High · Risk score 73 |
 | MITRE | Initial Access (TA0001) → Phishing (T1566) → Spearphishing Attachment (T1566.001) |
 | Schedule | Runs every 5m, look-back 5m |

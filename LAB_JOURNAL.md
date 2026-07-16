@@ -108,4 +108,31 @@ Kayıt formatı:
 ### Kanıt (alınacak)
 - `evidence/setup/`: Kali .155 (`ip a`), GoPhish panel + login, Kibana Discover logs-*, msfconsole.
 
+## 2026-07-16 — Oturum 1 (devam 2): Office blokeri çözüldü → LibreOffice
+**Faz:** 1 · **Karar:** initial-access vektörü = **LibreOffice Calc (.ods) makro** (kullanıcı seçti)
+
+### Yapılanlar & sonuçlar
+- Vektör kararı: Office kurulamadığı için **LibreOffice** (kullanıcı tercihi). Aynı MITRE
+  (T1566.001/T1204.002/T1059.001); PowerShell parent = `soffice.bin`.
+- **LibreOffice kurulumu (kurban .153):**
+  - Önce `winget install TheDocumentFoundation.LibreOffice` denendi → **başarısız** (headless winget,
+    exit 0x8A15000F). Bkz. **#L5**.
+  - Fallback: resmi MSI doğrudan indirildi + sessiz kuruldu → **LibreOffice 26.2.4** (`soffice.exe`,
+    `scalc.exe` var). URL: documentfoundation.org stable/26.2.4. `msiexec /qn`.
+  - Kurulum sırasında vmrun bir an "VMware Tools not running" verdi (Tools install esnasında yeniden
+    başladı) ama kurulum guest içinde tamamlandı; Tools geri geldi. Bkz. **#L6**.
+- Guest'teki geçici scriptler temizlendi; **yeni snapshot `temiz-lab-hazir`** alındı (LibreOffice
+  dahil, saldırı öncesi temiz hâl → Faz 5 revert hedefi).
+- **Repo artifact/doc'ları LibreOffice'e uyarlandı:**
+  - Yeni: `artifacts/red/macro/libreoffice-macro.md` (LibreOffice Basic makro + base64 EncodedCommand
+    payload + .ods oluşturma adımları). `ThisWorkbook.vba` "Office alternatifi" olarak işaretlendi.
+  - Kibana ana kuralı & hunting: `EXCEL.EXE→explorer.exe` → **`soffice.bin→powershell.exe`**;
+    ayrıca `-EncodedCommand` tespiti eklendi. `docs/03,04,08,09` + blue artifact'ları güncellendi.
+
+### Durum
+- ✅ **Faz 1 TAMAM.** Lab tamamen hazır (3 VM, GoPhish, MSF, LibreOffice, snapshot'lar).
+- Sıradaki (kullanıcı, interaktif): (1) `.ods` zararlı dosyayı LibreOffice GUI'de oluştur
+  (`libreoffice-macro.md`), (2) Kibana Discover'da .153 loglarını doğrula, (3) GoPhish panel giriş+şifre.
+- Sonra **Faz 2** (saldırı) — Claude Kali tarafını (listener, msfvenom, GoPhish kampanya) sürebilir.
+
 <!-- Yeni oturumları buraya ekle. -->

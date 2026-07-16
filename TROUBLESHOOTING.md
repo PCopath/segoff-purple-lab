@@ -84,10 +84,11 @@ Yukarıdaki **#K2**'nin gerçekleşmiş hâli — detay orada. Keyring yenileme 
 **Neden:** Rehber "Office 2016 kurulu" varsayıyordu ama bu VM'de kurulu değil.
 **Etki:** Klasik `.xlsm` makro ile initial access (T1566.001) ve ana Kibana kuralı
 (`EXCEL.EXE → explorer.exe`) bu hâliyle çalışmaz.
-**Seçenekler:** (A) MS Office kur (rehberle birebir), (B) initial access'i Office'siz vektöre
-çevir (`.hta`/`.lnk`/`.js` → PowerShell; aynı T1566.001+T1204.002+T1059.001, Kibana kuralını yeni
-parent-child'e uyarla), (C) LibreOffice (VBA değil, zayıf eşleşme).
-**Durum:** ⛔ Kullanıcı kararı bekleniyor (Faz 2 başlamadan).
+**Seçenekler:** (A) MS Office kur, (B) `.hta`/`.lnk` pivot, (C) LibreOffice.
+**KARAR (kullanıcı):** (C) **LibreOffice** kuruldu (26.2.4). Vektör = `.ods` makro; PowerShell parent
+= `soffice.bin`. Tüm detection artifact'ları buna uyarlandı (bkz. `artifacts/red/macro/libreoffice-macro.md`
+ve `docs/04`). Kuruluma dair notlar: **#L5** (winget fail → MSI), **#L6** (Tools drop).
+**Durum:** ✅ Çözüldü (LibreOffice vektörü).
 
 ### #L3 — Defender Tamper Protection AÇIK   [Faz 2 notu]  ⚠️
 **Belirti:** `Get-MpComputerStatus`: `RealTimeProtectionEnabled=True`, `IsTamperProtected=True`.
@@ -98,6 +99,23 @@ VEYA (b) Tamper Protection'ı GUI'den kapat (Windows Security > Virus & threat p
 sonra disable komutunu göster. Aslında bu **iyi bir savunma hikayesi**: "Tamper Protection disable
 tekniğini durdurdu" → raporda önlem olarak vurgula.
 **Durum:** ⚠️ Faz 2 / Faz 5'te ele alınacak.
+
+### #L5 — winget headless kurulum başarısız   [Faz 1]  ✅ (workaround)
+**Belirti:** vmrun ile `winget install ... LibreOffice` → exit `0x8A15000F`, kurulum olmadı.
+**Neden:** winget interaktif olmayan (headless) oturumda kaynak/agreement sorunları yaşıyor.
+**Çözüm:** winget yerine **resmi MSI'yi doğrudan indir + sessiz kur**:
+`Invoke-WebRequest <libreoffice MSI url> -OutFile ...; msiexec /i ... /qn /norestart`.
+En son sürüm URL'i documentfoundation stable listesinden alındı (26.2.4).
+**Durum:** ✅ MSI ile kuruldu.
+
+### #L6 — Kurulum sırasında "VMware Tools not running"   [Faz 1]  ✅
+**Belirti:** Uzun MSI kurulumu sırasında vmrun `Error: VMware Tools are not running in the guest`,
+`runProgramInGuest` exit -1.
+**Neden:** LibreOffice kurulumu esnasında VMware Tools servisi bir an yeniden başladı → vmrun bağlantısı düştü.
+**Çözüm:** Panik yok — `msiexec` guest içinde bağımsız devam etti. Tools geri gelince
+`fileExistsInGuest ...soffice.exe` ile doğrulandı (var). Uzun guest işlemlerinde bu beklenebilir;
+işlem bitiminde ayrı bir doğrulama komutu çalıştır.
+**Durum:** ✅ Kurulum tamamlanmış.
 
 ### #L4 — vmrun guest exec tuzakları   [tüm fazlar / otomasyon notu]  ✅
 **Belirti:** `runProgramInGuest` ile inline karmaşık komutlar exit 2/1 veriyor, çıktı dosyası oluşmuyor.

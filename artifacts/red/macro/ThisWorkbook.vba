@@ -1,4 +1,9 @@
 ' =====================================================================
+'  ⚠️ NOT: Bu VBA makrosu, kurbanda MS Office OLSAYDI kullanılacak REFERANS'tır.
+'  Bu labda kurbanda Office YOK → gerçek vektör LibreOffice: bkz. `libreoffice-macro.md`.
+'  (İkisi de aynı MITRE: T1566.001 + T1204.002 + T1059.001. VBA parent = EXCEL.EXE,
+'   LibreOffice parent = soffice.bin.)
+'
 '  Zararlı makro — SADECE izole lab kurban VM'inde (test/test) çalıştırılır.
 '  Ders: Segurança Ofensiva (MCiber). Amaç: T1566.001 initial access'i
 '  gösterip Blue Team ile yakalamak (Purple Team).

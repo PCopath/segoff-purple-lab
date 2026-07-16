@@ -28,9 +28,14 @@ Faz 1: Lab kurulumu ──► Faz 2: Saldırı ──► Faz 3+4: Tespit ──�
 - [x] Elastic Agent **Running** + Sysmon64 **Running** (kurban); Kibana Discover doğrulaması → kullanıcı yapacak
 - [x] GoPhish kuruldu (keyring fix sonrası) ve panel açılıyor: `https://192.168.4.155:3333` (admin/kali-gophish)
 - [x] Metasploit mevcut (`/usr/bin/msfconsole`, `msfvenom`)
-- [ ] ⛔ **BLOKER:** Kurbanda **Office/Excel yok** → initial-access vektörü kararı (bkz. `TROUBLESHOOTING #L2`)
-- [ ] ⚠️ Defender Tamper Protection AÇIK → 5.5 disable adımı engellenir (bkz. `#L3`)
-- **Kanıt:** `evidence/setup/` (ip a, ping, Kibana Discover, GoPhish panel, msfconsole)
+- [x] ✅ Office blokeri çözüldü → **LibreOffice 26.2.4 kuruldu** (vektör = .ods makro, parent `soffice.bin`)
+- [x] `temiz-lab-hazir` snapshot (LibreOffice dahil, saldırı öncesi) alındı
+- [ ] ⚠️ Defender Tamper Protection AÇIK → 5.5 disable adımı engellenir (Faz 2'de ele alınacak, bkz. `#L3`)
+- [ ] ⬜ Kullanıcı doğrulaması: Kibana Discover'da .153 logları; GoPhish paneline giriş + şifre değiştir
+- **Kanıt:** `evidence/setup/` (ip a, ping, Kibana Discover, GoPhish panel, msfconsole, LibreOffice)
+
+**Faz 1 sonucu:** ✅ Lab hazır. Sıradaki = Faz 2 (saldırı), ama önce kullanıcı .ods'yi LibreOffice'te
+oluşturacak (`artifacts/red/macro/libreoffice-macro.md`) + Kibana/GoPhish doğrulamaları.
 
 ## Faz 2 — Red Team (saldırı)  ⬜
 **Playbook:** `docs/02-red-team.md` · **Rapor bölümü:** Descrição do ataque

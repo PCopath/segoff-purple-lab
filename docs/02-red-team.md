@@ -61,12 +61,15 @@ Users&Groups → Campaign**. Adım adım: `artifacts/red/gophish/campaign-setup.
 ---
 
 ## 5.4 — Zararlı ek + Initial Access   · Delivery→Exploitation · T1566.001 + T1204.002 + T1059.001
-Ek = makrolu Excel (`.xlsm`). Kurban "Enable Content" der → `Workbook_Open` makrosu gizli PowerShell
-reverse shell tetikler. Makro dosyası: `artifacts/red/macro/ThisWorkbook.vba`.
-PowerShell parçası obfuscated (string parçalama) → Defender'ı atlatır (aşağı 5.5).
+> ⚠️ **Bu labda kurbanda MS Office YOK** → ek = **makrolu LibreOffice Calc (`.ods`)**.
+> Tam yönerge + hazır makro (base64 payload dahil): **`artifacts/red/macro/libreoffice-macro.md`**.
+
+Ek = `.ods`. Kurban **"Enable Macros"** der → LibreOffice Basic `OnOpen` makrosu gizli PowerShell
+reverse shell'i `-EncodedCommand` (base64) ile tetikler. PowerShell'i doğuran süreç = **`soffice.bin`**.
 İlk shell için Kali'de netcat dinleyici (port 4443): `nc -lvnp 4443`.
 Kurban açınca → makro → gizli PowerShell saldırgana bağlanır → **Initial Access + Execution**.
-**Kanıt:** `evidence/red/55-victim-enable-content.png`, `56-nc-shell.png`
+(Office olsaydı: VBA `Workbook_Open`, parent `EXCEL.EXE` — referans: `artifacts/red/macro/ThisWorkbook.vba`.)
+**Kanıt:** `evidence/red/55-victim-enable-macros.png`, `56-nc-shell.png`
 
 ---
 
@@ -155,9 +158,10 @@ meterpreter > clearev
 # Cleanup — Makineyi eski haline getirme (Faz 5)
 Hocanın açık isteği: *"os passos para reverter a máquina ao seu estado inicial"*. İki yol:
 
-**Yol 1 — Snapshot (en temiz):** `temiz-baslangic` snapshot'ına dön (VMware > VM > Snapshot > Revert).
+**Yol 1 — Snapshot (en temiz):** **`temiz-lab-hazir`** snapshot'ına dön (LibreOffice kurulu, saldırı
+öncesi temiz hâl). (`temiz-baslangic` = LibreOffice'ten de önceki en saf hâl.)
 ```powershell
-& "C:\Program Files (x86)\VMware\VMware Workstation\vmrun.exe" -T ws revertToSnapshot "D:\Virtual Machines\Windows 10 x64 MCiber.vmx" "temiz-baslangic"
+& "C:\Program Files (x86)\VMware\VMware Workstation\vmrun.exe" -T ws revertToSnapshot "D:\Virtual Machines\Windows 10 x64 MCiber.vmx" "temiz-lab-hazir"
 ```
 
 **Yol 2 — Manuel (raporda "snapshot yoksa" senaryosu):** `artifacts/red/cleanup/revert-manual.ps1`

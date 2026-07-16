@@ -35,9 +35,12 @@ artifact'larını, kanıt (ekran görüntüsü) klasörlerini, rapor iskeletini 
 | `D:\Virtual Machines\Windows 10 x64 MCiber.vmx` | 🪟 Kurban | **192.168.4.153** | test / test | Office 2016, Sysmon, Elastic Agent + Defend |
 | `D:\Virtual Machines\Elastic purple.vmx` | 🔵 SIEM | **192.168.4.152** | kali / kali · Kibana: elastic / elastic | Elasticsearch + Kibana + Fleet |
 
-> ⚠️ Saldırgan Kali fabrika ayarında **.152** ile gelir (Elastic ile çakışır). Açılınca IP'sini
-> **192.168.4.155** yapacağız (bkz. `docs/01-lab-setup.md` → D bölümü). Gerçek IP'leri her zaman
-> `ip a` / `ipconfig` ile doğrula; yukarıdakiler rehber referans değerleri.
+> ✅ Kurulum tamamlandı: Kali statik **.155**'e çekildi, GoPhish + Metasploit hazır, kurbanda
+> Elastic Agent + Sysmon çalışıyor, iki snapshot alındı (`temiz-baslangic`, `temiz-lab-hazir`).
+>
+> 🔑 **Initial-access vektörü:** Kurbanda MS Office **yok** → phishing eki olarak **LibreOffice Calc
+> (.ods) makrosu** kullanıyoruz. Aynı MITRE (T1566.001/T1204.002/T1059.001); PowerShell'i doğuran
+> süreç `EXCEL.EXE` yerine **`soffice.bin`**. Tüm detection artifact'ları buna göre güncellendi.
 
 ---
 
@@ -85,7 +88,7 @@ segoff-purple-lab/
 | Faz | Durum |
 |-----|-------|
 | 0. Repo + plan kurulumu | ✅ Tamam |
-| 1. Lab kurulumu (ağ + 3 VM) | 🔄 Devam ediyor (VM'ler açıldı; .152/.153 doğrulandı, ağ = NAT/VMnet8 192.168.4.0/24) |
+| 1. Lab kurulumu (ağ + 3 VM) | ✅ Tamam (3 VM .152/.153/.155, snapshot'lar, GoPhish+MSF, LibreOffice kuruldu) |
 | 2. Red Team (saldırı) | ⬜ Bekliyor |
 | 3. Blue Team — Windows tespit | ⬜ Bekliyor |
 | 4. Blue Team — Kibana tespit + Rule | ⬜ Bekliyor |

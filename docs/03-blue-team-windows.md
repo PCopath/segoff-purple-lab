@@ -23,7 +23,8 @@ Get-CimInstance Win32_Process | Select ProcessId,ParentProcessId,Name,CommandLin
   Where-Object { $_.Name -in "powershell.exe","explorer.exe" }
 ```
 Event Viewer > Security > **Event ID 4688** (veya Sysmon **Event ID 1**):
-`EXCEL.EXE → explorer.exe → powershell.exe` zinciri = makro yürütmesi.
+`soffice.bin → powershell.exe` zinciri = LibreOffice makro yürütmesi (Office olsaydı `EXCEL.EXE → ...`).
+`powershell.exe` komut satırında **`-EncodedCommand`** (base64) = ek kırmızı bayrak.
 **Kanıt:** `evidence/blue-windows/72-process-tree-4688.png`
 
 ## 7.3 — PowerShell log analizi
