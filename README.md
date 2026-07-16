@@ -85,7 +85,7 @@ segoff-purple-lab/
 | Faz | Durum |
 |-----|-------|
 | 0. Repo + plan kurulumu | ✅ Tamam |
-| 1. Lab kurulumu (ağ + 3 VM) | ⬜ Sırada |
+| 1. Lab kurulumu (ağ + 3 VM) | 🔄 Devam ediyor (VM'ler açıldı; .152/.153 doğrulandı, ağ = NAT/VMnet8 192.168.4.0/24) |
 | 2. Red Team (saldırı) | ⬜ Bekliyor |
 | 3. Blue Team — Windows tespit | ⬜ Bekliyor |
 | 4. Blue Team — Kibana tespit + Rule | ⬜ Bekliyor |

@@ -51,4 +51,35 @@ Kayıt formatı:
 
 ---
 
-<!-- Yeni oturumları buraya, en üste yeni tarih açarak ekle. -->
+## 2026-07-16 — Oturum 1: Lab kurulumu (Faz 1) başladı
+**Faz:** 1 · **Araç:** vmrun (host'tan orkestrasyon)
+
+### Yapılanlar
+- **Ağ topolojisi çözüldü (önemli):** VMware `netmap.conf` + `vmnetdhcp.conf` okundu.
+  - **VMnet8 (NAT) = `192.168.4.0/24`** (host gw `192.168.4.1`, DHCP `.128–.254`). Proje subnet'i BU.
+  - VMnet1 (Host-only) = `192.168.17.0/24` (farklı, kullanılmıyor).
+  - 3 VM'in de `.vmx`'inde `ethernet0.connectionType = "nat"` → hepsi VMnet8'de.
+  - **Karar:** Rehberdeki "VMnet1'i Host-only 192.168.4.0 yap" adımı ATLANDI — lab zaten NAT/VMnet8'de
+    doğru subnet'te + internetli (GoPhish kurulumu için gerekli). İzolasyon Faz 2'ye ertelendi.
+- **VM'ler açıldı** (vmrun start, GUI):
+  - Elastic purple (SIEM) → IP **192.168.4.152** doğrulandı ✅ (rehberle birebir)
+  - Windows 10 x64 MCiber (kurban) → IP **192.168.4.153** doğrulandı ✅
+  - Purple MCiber (saldırgan Kali) → başlatıldı; IP tespiti sürüyor (→ .155 yapılacak)
+  - Her iki hazır VM'de VMware Tools çalışıyor (IP anında raporlandı) → vmrun ile guest komutu mümkün.
+- **Kurban snapshot'ı alındı:** `temiz-baslangic` (vmrun snapshot) ✅ — Faz 5 geri dönüş noktası hazır.
+- Repo güncellendi: `docs/01-lab-setup.md` A bölümü gerçek topolojiye göre düzeltildi; README durum panosu.
+
+### Sonuç / durum
+- Elastic .152 + Windows .153 ayakta ve doğrulanmış; kurban snapshot'lı. Kali açıldı, IP bekleniyor.
+- Sırada: (a) Kibana Discover'da Windows logu akıyor mu doğrula, (b) Kali IP → .155, (c) GoPhish kur.
+
+### Kanıt (alınacak)
+- `evidence/setup/`: Kibana login, Discover logs-*, (sonra) Kali .155, msfconsole, GoPhish panel.
+
+### Notlar / hatalar
+- Rehberdeki "Kali .152 çakışması" uyarısı geçerli olabilir; Kali IP gelince kontrol edilecek.
+- Henüz hata yaşanmadı.
+
+---
+
+<!-- Yeni oturumları buraya ekle. -->

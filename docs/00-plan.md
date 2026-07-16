@@ -81,8 +81,7 @@ Faz 1: Lab kurulumu ──► Faz 2: Saldırı ──► Faz 3+4: Tespit ──�
 ---
 
 ## Açık kararlar / soru işaretleri
-- **Rapor dili:** varsayılan **İngilizce** (geçen dönem grup raporu İngilizceydi ve kabul gördü).
-  Portekizce de olur — tercih netleşince buraya yaz.
+- **Rapor dili:** ✅ **İngilizce** (2026-07-16 kararlaştırıldı; geçen dönem grup raporuyla tutarlı).
 - **Teslim tarihi:** rehberdeki tarihler (teslim 09/07/2026, sunum 10/07/2026) doğrulanacak.
 - **Defender:** açık bırakıp atlatma göstermek (önerilen) mi, kapalı çalışıp anlatmak mı → Faz 2'de karar.
 - **vmrun guest otomasyonu:** VM içinde interaktif olmayan komutları Claude'un çalıştırıp

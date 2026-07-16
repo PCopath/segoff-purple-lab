@@ -10,14 +10,27 @@
 
 ## A — VMware ağ ayarı (en kritik ilk adım)
 
-Üç makine de aynı izole ağda olmalı, gerçek ağa/internete çıkmamalı (güvenlik + temiz loglar).
+> 🧭 **Bu labdaki GERÇEK durum (2026-07-16 tespit edildi):** Rehber "VMnet1'i Host-only yapıp
+> 192.168.4.0 ver" diyor. Ama senin kurulumunda bu iş **zaten yapılmış, farklı yerde**:
+> - **VMnet8 (NAT) = `192.168.4.0/24`** (gateway `192.168.4.1`, DHCP `.128–.254`). Proje subnet'i bu.
+> - VMnet1 (Host-only) = `192.168.17.0/24` — **farklı subnet, ellemeyeceğiz.**
+> - 3 VM de `ethernet0.connectionType = "nat"` → yani hepsi VMnet8'de, hem birbirini görüyor
+>   hem internete çıkıyor.
+>
+> **Sonuç:** Kurulum fazında **hiçbir ağ değişikliği yapma** — NAT/VMnet8 tam istediğimiz gibi
+> (192.168.4.0/24 + internet, GoPhish `apt install` için gerekli). Rehberdeki "VMnet1'i Host-only
+> yap" adımını **atla**; aksi halde çalışan kurulumu bozarsın.
+>
+> **İnternet izolasyonu (rehberin "kurban internete çıkmasın" isteği):** Bunu **saldırı fazına
+> (Faz 2) kadar erteliyoruz.** O an için seçenek: VMnet8 NAT'ın host/fiziksel ağ bağlantısını
+> geçici kapatmak, ya da saldırı boyunca izolasyonu raporda "gerçek senaryoda böyle yapılır"
+> diye belirtmek. Kararı Faz 2 başında vereceğiz.
 
-1. **VMware Workstation > Edit > Virtual Network Editor** (yönetici olarak aç).
-2. Bir VMnet seç (ör. **VMnet1**), tipi **Host-only**. Subnet: `192.168.4.0`, Mask `255.255.255.0`.
-   - Kurulum sırasında internet gerekirse (apt install) geçici **NAT** kullan, kurulum bitince Host-only'a çevir.
-3. Her VM: **Settings > Network Adapter > Custom: VMnet1**.
-4. Her makinede IP doğrula: Kali `ip a`, Windows `ipconfig`.
-5. Bağlantı testi: Kali'den `ping 192.168.4.153`, Windows'tan `ping 192.168.4.152`. Cevap gelmeli.
+**Şimdi yapılacak (sadece doğrulama):**
+1. Her VM açılınca içine gir, gerçek IP'yi doğrula: Kali/Linux `ip a`, Windows `ipconfig`.
+   (Beklenen: Elastic `.152`, Windows `.153`, Kali → `.155` yapılacak. Farklıysa şemayı ona göre güncelleriz.)
+2. Bağlantı testi: Kali'den `ping 192.168.4.153` (Windows), Windows'tan `ping 192.168.4.152` (Kibana). Cevap gelmeli.
+3. Cevap gelmezse → `TROUBLESHOOTING.md #K3` (Windows Firewall ICMP).
 
 > ⚠️ Windows ping'e cevap vermezse → Firewall ICMP. Bkz. `TROUBLESHOOTING.md #K3`.
 
