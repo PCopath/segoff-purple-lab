@@ -254,4 +254,21 @@ Meterpreter'ı çalıştırmak için yol seçimi:
   (§7: 4688, 4104, Defender) **clearev'den ÖNCE** almalıyız. Kibana zaten merkezi kopyayı tutuyor
   (Elastic Agent gerçek zamanlı) → clearev'in "merkezi loglama kazanır" hikayesi Blue Team'de anlatılacak.
 
+## 2026-07-16 — Oturum 3: §7 Blue Team Windows tespit ✅ (clearev'den önce)
+**Faz:** 3 (Blue/Windows) · **Karar:** clearev'i erteleyip önce loglar dururken tespit yapıldı
+
+- Claude vmrun ile tüm tespitleri önden doğruladı; sonra kullanıcı kurbanda **Admin PowerShell**'de çalıştırıp
+  ekran aldı (images `190730`–`191117`). **Hepsi hatasız.**
+  - 7.1 C2: `.153:51435 → .155:9001` Established (reverse pid 9912).
+  - 7.2 **Sysmon Event 1: soffice.bin → powershell.exe** (ParentCommandLine = `...Security Checklist.ods`) ⭐
+  - 7.3 PowerShell 4104 (DownloadString'li zararlı blok).
+  - 7.4 `MyLoginTask` Ready + action (T1053.005).
+  - 7.5 Defender: RealTime **auto-re-enabled** (True görünüyor) ama **Event 5007** config-tamper izleri var (T1562.001).
+- Metodoloji notu (kullanıcı sordu): §7 = endpoint live-response/triyaj (gerçek IR tekniği); §8 = merkezi SIEM.
+  İkisi de ödevde zorunlu. Rapora "katmanlı tespit" olarak çerçevele.
+
+### Sırada
+- **§8 — Kibana (Elastic):** Discover KQL threat hunting + en az 1 Security Rule (asıl puan). Veri zaten Elastic'te.
+- Sonra 7.6 saldırıyı durdurma + 5.9 clearev (finalde) + Faz 5 cleanup/revert.
+
 <!-- Yeni oturumları buraya ekle. -->

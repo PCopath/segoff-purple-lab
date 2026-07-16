@@ -50,14 +50,14 @@ oluşturacak (`artifacts/red/macro/libreoffice-macro.md`) + Kibana/GoPhish doğr
 - [ ] 5.9 Rastro gizleme — timestomp / clearev (⚠️ clearev'den ÖNCE Windows Event Viewer kanıtı al!)
 - **Kanıt:** `evidence/red/` (her adımın ekranı)
 
-## Faz 3 — Blue Team / Windows tespit  ⬜
+## Faz 3 — Blue Team / Windows tespit  🔄 (7.1–7.5 ✅)
 **Playbook:** `docs/03-blue-team-windows.md` · **Rapor bölümü:** Deteção no Windows
-- [ ] 7.1 Şüpheli ağ bağlantısı (netstat/Get-NetTCPConnection → 9001/4443)
-- [ ] 7.2 Process ağacı (EXCEL→explorer→powershell)
-- [ ] 7.3 PowerShell log (Event 4104/4103)
-- [ ] 7.4 Persistence tespiti (ScheduledTask + Run key)
-- [ ] 7.5 Defender kapatma tespiti (Event 5001/5007)
-- [ ] 7.6 Saldırıyı sonlandırma (kill + kaldır + Defender aç)
+- [x] 7.1 C2 bağlantısı (Get-NetTCPConnection → `.155:9001`, reverse pid 9912)
+- [x] 7.2 Process ağacı — **Sysmon Event 1: soffice.bin → powershell.exe** (+ParentCommandLine .ods)
+- [x] 7.3 PowerShell 4104 (DownloadString zararlı blok)
+- [x] 7.4 Persistence (MyLoginTask Ready)
+- [x] 7.5 Defender tampering (Event 5007; RealTime auto-re-enabled)
+- [ ] 7.6 Saldırıyı sonlandırma (kill + kaldır + Defender aç) — Blue Team sonunda
 - **Kanıt:** `evidence/blue-windows/`
 
 ## Faz 4 — Blue Team / Kibana tespit + Security Rule  ⬜  ← **puanın büyük kısmı**

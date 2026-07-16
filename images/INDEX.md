@@ -54,6 +54,16 @@ Raporda her görüntüyü ilgili bölüme koy; altına 1-2 cümle + MITRE etiket
 | `...184233.png` | `Get-ScheduledTask MyLoginTask` → State: Ready (doğrulama) | §5.8 | ✅ İyi |
 | `...184351.png` | `Start-ScheduledTask MyLoginTask` (tetikleme) | §5.8 | ✅ |
 
+## §7 BLUE TEAM — Windows tespit (native, live-response)
+
+| Dosya (saat) | Ne gösteriyor | Rapor bölümü / MITRE | Durum |
+|--------------|---------------|----------------------|-------|
+| `...190730.png` | 7.1 `Get-NetTCPConnection` → C2 `.155:9001` + 7.2 Sysmon-1 başı | §7.1/7.2 · C2 + process | ✅ |
+| `...190824.png` | 7.2 Sysmon-1 detay: **ParentImage=soffice.bin**, ParentCommandLine=`...Security Checklist.ods` | §7.2 · **T1566.001/T1204.002** | ✅ **Altın** |
+| `...190900.png` | 7.3 PowerShell **4104** (DownloadString içeren zararlı blok) | §7.3 · T1059.001/T1105 | ✅ |
+| `...191023.png` | 7.4 `Get-ScheduledTask MyLoginTask` (Ready) + Action (sh.ps1) | §7.4 · **T1053.005** | ✅ |
+| `...191117.png` | 7.5 `Get-MpComputerStatus` + Defender **5007** olayları | §7.5 · **T1562.001** | ✅ (RealTime auto-re-enabled; 5007=config tamper kanıtı) |
+
 ## Hâlâ eksik (ilerledikçe çekilecek)
 - [ ] §5.2 Payload: `msfvenom` komutu + `sh.ps1` + `python3 -m http.server 8000`
 - [ ] §5.3 GoPhish kampanyası (Delivery kanıtı: Sent/Opened/Clicked)
