@@ -40,7 +40,10 @@ Raporda her görüntüyü ilgili bölüme koy; altına 1-2 cümle + MITRE etiket
 | `...161055.png` | **`getsystem` → NT AUTHORITY\SYSTEM + `hashdump`** (NTLM) | §5.7 · **T1003.002 + priv-esc** | ✅ **Altın kanıt** |
 
 > `test` NTLM: `0cb6948805f797bf2a82807973b89537` (=parola "test"); diğerleri `31d6...c089c0` = boş parola.
-> Sırada: John the Ripper ile `test` kırılacak (§5.7 kanıtı: `john --show`).
+
+| `...182901.png` | `echo '...' > hash.txt` (hash dosyası) | §5.7 · cracking hazırlık | ✅ |
+| `...183317.png` | `john --format=NT ... rockyou.txt hash.txt` → **`test (test)`** kırıldı | §5.7 · **T1003.002 → cracking** | ✅ **Altın kanıt** |
+| `...183404.png` | `john --show` → `test:test ...` (1 cracked, 0 left) | §5.7 | ✅ İyi |
 
 ## Hâlâ eksik (ilerledikçe çekilecek)
 - [ ] §5.2 Payload: `msfvenom` komutu + `sh.ps1` + `python3 -m http.server 8000`
