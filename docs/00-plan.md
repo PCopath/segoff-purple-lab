@@ -60,13 +60,13 @@ oluşturacak (`artifacts/red/macro/libreoffice-macro.md`) + Kibana/GoPhish doğr
 - [ ] 7.6 Saldırıyı sonlandırma (kill + kaldır + Defender aç) — Blue Team sonunda
 - **Kanıt:** `evidence/blue-windows/`
 
-## Faz 4 — Blue Team / Kibana tespit + Security Rule  ⬜  ← **puanın büyük kısmı**
+## Faz 4 — Blue Team / Kibana tespit + Security Rule  ✅  ← **puanın büyük kısmı — TAMAM**
 **Playbook:** `docs/04-blue-team-kibana.md` · **Rapor bölümü:** Deteção no Kibana
-- [ ] 8.A Discover threat hunting (6 KQL sorgusu + ekranlar)
-- [ ] 8.B En az 1 Security Rule oluşturuldu (ana: T1566.001 makro)
-- [ ] Ek 2 kural (Scheduled Task + Defender disable) — coverage için
-- [ ] Saldırı tekrar → Alert tetiklendi (ekran)
-- [ ] MITRE ATT&CK Coverage ekranı (kural "Enabled")
+- [x] 8.A Discover threat hunting — **4 KQL** doğrulandı (soffice→ps 17, DownloadString 84, C2 8, ScheduledTask 10)
+- [x] **8.B Security Rule ✅** — `T1566.001 - LibreOffice Macro Spawns PowerShell` (High/73, custom query)
+- [x] **Saldırı tekrar → Alert tetiklendi ✅** — 1 High alert, host desktop-marie3n
+- [ ] (Ops.) Ek kurallar + MITRE ATT&CK Coverage ekranı — zenginlik için
+- ⚙️ Altyapı: ES OOM→6GB (#L9) + agent re-enroll (#L10) çözüldü
 - **Kanıt:** `evidence/blue-kibana/`
 
 ## Faz 5 — Makineyi eski haline getirme  ⬜

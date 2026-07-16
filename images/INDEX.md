@@ -76,6 +76,17 @@ Raporda her görüntüyü ilgili bölüme koy; altına 1-2 cümle + MITRE etiket
 > Not: veri `logs-*` data view, `.ds-logs-windows.sysmon_operational-*` / `powershell_operational-*`.
 > ⚠️ Bu §8 ancak ES OOM + agent re-enroll düzeltilince çalıştı (bkz. TROUBLESHOOTING #L9/#L10).
 
+## §8.B BLUE TEAM — Security Rule + tetiklenen Alert 🎯
+
+| Dosya (saat) | Ne gösteriyor | Bölüm |
+|--------------|---------------|-------|
+| `...2117....png` | Rule detay: About (High/73) + Definition (custom query, logs-*) + Schedule | §8.B kural tanımı |
+| `...2126/alert.png` | **Alerts: 1 High alert** — "T1566.001 - LibreOffice Macro Spawns PowerShell", host desktop-marie3n, reason: powershell.exe ← soffice.bin | §8.B · **otomatik tespit** ⭐⭐ |
+
+> Kural: `process.parent.name:"soffice.bin" and process.name:"powershell.exe"`, Custom query, High/73,
+> MITRE T1566.001, 5m schedule. `.ods` tekrar açılınca kural taze olayı yakalayıp **Alert üretti.**
+> (Opsiyonel ek kanıt: Rules → **MITRE ATT&CK Coverage** ekranı — Initial Access altında kural "Enabled".)
+
 ## Hâlâ eksik (ilerledikçe çekilecek)
 - [ ] §5.2 Payload: `msfvenom` komutu + `sh.ps1` + `python3 -m http.server 8000`
 - [ ] §5.3 GoPhish kampanyası (Delivery kanıtı: Sent/Opened/Clicked)

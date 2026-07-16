@@ -90,8 +90,8 @@ segoff-purple-lab/
 | 0. Repo + plan kurulumu | ✅ Tamam |
 | 1. Lab kurulumu (ağ + 3 VM) | ✅ Tamam (3 VM .152/.153/.155, snapshot'lar, GoPhish+MSF, LibreOffice kuruldu) |
 | 2. Red Team (saldırı) | ⬜ Bekliyor |
-| 3. Blue Team — Windows tespit | ⬜ Bekliyor |
-| 4. Blue Team — Kibana tespit + Rule | ⬜ Bekliyor |
+| 3. Blue Team — Windows tespit | ✅ 7.1–7.5 (C2, Sysmon soffice→ps, 4104, MyLoginTask, Defender 5007) |
+| 4. Blue Team — Kibana tespit + Rule | ✅ 8.A (4 KQL) + 8.B Security Rule → Alert tetiklendi |
 | 5. Makineyi eski haline getirme | ⬜ Bekliyor |
 | 6. Rapor yazımı | ⬜ Bekliyor |
 | 7. Sunum provası | ⬜ Bekliyor |
