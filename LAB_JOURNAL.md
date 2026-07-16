@@ -242,4 +242,16 @@ Meterpreter'ı çalıştırmak için yol seçimi:
 - Sonra 5.8 Persistence (Scheduled Task), 5.9 rastro gizleme (timestomp/clearev).
 - ⚠️ Bitince Defender'ı geri aç (5.9/temizlik) VEYA snapshot `saldiri-oncesi`'ne dön.
 
+## 2026-07-16 — Oturum 2 (devam): 5.7 John + 5.8 Persistence ✅
+**Faz:** 2
+
+- **5.7 devam:** rockyou yoktu → `apt install wordlists` + gunzip → `john --format=NT` ile **`test:test`**
+  kırıldı (images 182901/183317/183404). hashdump → offline cracking zinciri tamam.
+- **5.8 Persistence:** Meterpreter `shell` → powershell → `Register-ScheduledTask MyLoginTask`
+  (AtLogOn, RunLevel Highest, sh.ps1 indir-çalıştır) → **State Ready** (images 184130-184351). **T1053.005.**
+- **Sırada 5.9 (rastro gizleme):** `timestomp` + `clearev`.
+  ⚠️ **ÖNEMLİ SIRA:** `clearev` yerel Windows loglarını siler → Windows Event Viewer tespit kanıtını
+  (§7: 4688, 4104, Defender) **clearev'den ÖNCE** almalıyız. Kibana zaten merkezi kopyayı tutuyor
+  (Elastic Agent gerçek zamanlı) → clearev'in "merkezi loglama kazanır" hikayesi Blue Team'de anlatılacak.
+
 <!-- Yeni oturumları buraya ekle. -->

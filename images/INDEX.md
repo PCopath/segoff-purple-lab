@@ -45,6 +45,15 @@ Raporda her görüntüyü ilgili bölüme koy; altına 1-2 cümle + MITRE etiket
 | `...183317.png` | `john --format=NT ... rockyou.txt hash.txt` → **`test (test)`** kırıldı | §5.7 · **T1003.002 → cracking** | ✅ **Altın kanıt** |
 | `...183404.png` | `john --show` → `test:test ...` (1 cracked, 0 left) | §5.7 | ✅ İyi |
 
+## 5.8 Persistence (4. parti)
+
+| Dosya (saat) | Ne gösteriyor | Rapor bölümü / MITRE | Durum |
+|--------------|---------------|----------------------|-------|
+| `...184130.png` | `meterpreter > shell` → powershell → task komutu | §5.8 | ✅ |
+| `...184151.png` | `Register-ScheduledTask` → **MyLoginTask, State Ready** | §5.8 · **T1053.005** | ✅ Anahtar |
+| `...184233.png` | `Get-ScheduledTask MyLoginTask` → State: Ready (doğrulama) | §5.8 | ✅ İyi |
+| `...184351.png` | `Start-ScheduledTask MyLoginTask` (tetikleme) | §5.8 | ✅ |
+
 ## Hâlâ eksik (ilerledikçe çekilecek)
 - [ ] §5.2 Payload: `msfvenom` komutu + `sh.ps1` + `python3 -m http.server 8000`
 - [ ] §5.3 GoPhish kampanyası (Delivery kanıtı: Sent/Opened/Clicked)
