@@ -161,10 +161,14 @@ meterpreter > clearev
 # Cleanup — Makineyi eski haline getirme (Faz 5)
 Hocanın açık isteği: *"os passos para reverter a máquina ao seu estado inicial"*. İki yol:
 
-**Yol 1 — Snapshot (en temiz):** **`temiz-lab-hazir`** snapshot'ına dön (LibreOffice kurulu, saldırı
-öncesi temiz hâl). (`temiz-baslangic` = LibreOffice'ten de önceki en saf hâl.)
+**Yol 1 — Snapshot (en temiz):** **`saldiri-oncesi`** snapshot'ına dön — 3 VM'de de var (LibreOffice
+kurulu, `.ods` silahlı, saldırı öncesi hâl). (`temiz-lab-hazir` = LibreOffice sonrası; `temiz-baslangic`
+= en saf hâl — sadece kurbanda.)
 ```powershell
-& "C:\Program Files (x86)\VMware\VMware Workstation\vmrun.exe" -T ws revertToSnapshot "D:\Virtual Machines\Windows 10 x64 MCiber.vmx" "temiz-lab-hazir"
+$vmrun = "C:\Program Files (x86)\VMware\VMware Workstation\vmrun.exe"
+& $vmrun -T ws revertToSnapshot "D:\Virtual Machines\Windows 10 x64 MCiber.vmx" "saldiri-oncesi"
+& $vmrun -T ws revertToSnapshot "D:\Virtual Machines\Purple MCiber.vmx" "saldiri-oncesi"
+& $vmrun -T ws revertToSnapshot "D:\Virtual Machines\Elastic purple.vmx" "saldiri-oncesi"
 ```
 
 **Yol 2 — Manuel (raporda "snapshot yoksa" senaryosu):** `artifacts/red/cleanup/revert-manual.ps1`

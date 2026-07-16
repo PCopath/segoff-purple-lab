@@ -167,4 +167,16 @@ Kayıt formatı:
   Defender'a yakalanır mı → göreceğiz; gerekirse in-memory Meterpreter / Shellter / obfuscation'a döneriz
   (her iki sonuç da Blue Team için iyi hikaye).
 
+## 2026-07-16 — Oturum 2 (devam): Saldırı öncesi snapshot (3 VM)
+**Faz:** 2 · **Not:** kullanıcının isabetli refleksi
+
+- Initial access'i (makro `.ods`) tetiklemeden **hemen önce**, 3 VM'in de canlı (bellek dahil)
+  snapshot'ı alındı: ad **`saldiri-oncesi`**.
+  - Windows: temiz-baslangic / temiz-lab-hazir / **saldiri-oncesi**
+  - Kali: **saldiri-oncesi** (ilk snapshot) · Elastic: **saldiri-oncesi** (ilk snapshot)
+- Bu an: LibreOffice `.ods` (Security Checklist.ods) makrosu gömülü + "Open Document" olayına bağlı
+  (Save in = doküman, doğrulandı ekranda), GoPhish + HTTP:8000 + reverse.exe hazır, `nc 4443` bekliyor.
+- **Faz 5 geri dönüş:** 3 VM'i `saldiri-oncesi`'ne revert → temiz "silahlı ama ateşlenmemiş" hâl.
+  (Rapordaki "reverter a máquina ao seu estado inicial" için birincil yol.)
+
 <!-- Yeni oturumları buraya ekle. -->

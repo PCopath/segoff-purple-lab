@@ -143,3 +143,10 @@ de "kurban internete çıkmasın" şartı sağlanır.
 - `test` kullanıcısı `C:\Windows\Temp`'e yazamadı → çıktıyı `C:\Users\test\` altına al.
 - `test` kullanıcısı **local admin ve High integrity** çalışıyor → vmrun ile elevated komut mümkün.
 **Durum:** ✅ Kalıp oturdu (bkz. `scripts/` ileride).
+
+### #L8 — Saldırgan Kali'de `nc` (netcat) yok   [Faz 2]  ✅
+**Belirti:** `nc -lvnp 4443` → `nc: command not found`. Kontrol: nc/ncat/netcat/socat hiçbiri kurulu değil
+(sade Kali imajı; nmap var ama ncat binary yok).
+**Çözüm:** `sudo apt-get install -y netcat-traditional socat` → `nc` (`/usr/bin/nc`, v1.10) + socat geldi.
+Artık `nc -lvnp 4443` çalışıyor. (netcat-traditional `-e` seçeneğini de verir → persistence bind-shell için lazım.)
+**Durum:** ✅ Kuruldu.
