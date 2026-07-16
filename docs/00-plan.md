@@ -74,10 +74,12 @@ oluşturacak (`artifacts/red/macro/libreoffice-macro.md`) + Kibana/GoPhish doğr
 - [ ] Snapshot revert (yol 1) gösterildi
 - [ ] Manuel geri alma scripti çalıştırıldı (yol 2)
 
-## Faz 6 — Rapor yazımı  ⬜
+## Faz 6 — Rapor yazımı  ✅
 **Playbook:** `docs/06-report-guide.md`
-- [ ] 7 bölüm dolduruldu, her adımda MITRE + Kill Chain etiketi + ekran görüntüsü
-- [ ] `report/` içinde taslak → PDF
+- [x] **7 bölüm İngilizce rapor** yazıldı: `report/SegOff_Purple_Report.docx` (19 sayfa)
+- [x] Topoloji + Kill Chain şemaları + 18 seçili ekran görüntüsü + MITRE tablosu gömülü
+- [x] PDF önizleme: `report/SegOff_Purple_Report_preview.pdf`
+- [ ] Kullanıcı: öğrenci numarasını doldur → Word'de gözden geçir → PDF export → Moodle
 
 ## Faz 7 — Sunum provası  ⬜
 **Playbook:** `docs/07-presentation.md`

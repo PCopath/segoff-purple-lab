@@ -93,8 +93,8 @@ segoff-purple-lab/
 | 3. Blue Team — Windows tespit | ✅ 7.1–7.5 (C2, Sysmon soffice→ps, 4104, MyLoginTask, Defender 5007) |
 | 4. Blue Team — Kibana tespit + Rule | ✅ 8.A (4 KQL) + 8.B Security Rule → Alert tetiklendi |
 | 5. Makineyi eski haline getirme | ⬜ Bekliyor |
-| 6. Rapor yazımı | ⬜ Bekliyor |
-| 7. Sunum provası | ⬜ Bekliyor |
+| 6. Rapor yazımı | ✅ `report/SegOff_Purple_Report.docx` (İngilizce, 19 sayfa, şemalar+görüntüler) |
+| 7. Sunum provası | ⬜ Bekliyor (docs/07 + docs/08 hazır) |
 
 Güncel ayrıntılı durum: `docs/00-plan.md`.
 
