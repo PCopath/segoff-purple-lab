@@ -135,4 +135,16 @@ Kayıt formatı:
   (`libreoffice-macro.md`), (2) Kibana Discover'da .153 loglarını doğrula, (3) GoPhish panel giriş+şifre.
 - Sonra **Faz 2** (saldırı) — Claude Kali tarafını (listener, msfvenom, GoPhish kampanya) sürebilir.
 
+## 2026-07-16 — Oturum 1 (devam 3): VM suspend/resume ekran sorunu + güncelleme
+**Faz:** 1 (operasyonel kesinti) · **Sonuç:** çözüldü
+
+- Kullanıcı host'u suspend edip açtı → Windows konsolu siyah/"vmware" logosu kaldı (OS ayaktaydı,
+  Tools yanıt veriyordu; sadece display render etmiyordu). Detay + çözüm: **TROUBLESHOOTING #L7**.
+- Denenen ama işe yaramayan: tıkla+tuş, powercfg no-sleep, suspend+resume.
+- **Çözüm:** guest'e soğuk restart (`shutdown /r`). Boot sırasında Windows bekleyen güncellemeleri
+  kurdu (~%93, birkaç dk). Sonrası: masaüstü render OK, `test` girişli.
+- **Doğrulama (post-update):** build 19045.6456; LibreOffice ✅, Elastic Agent + Sysmon64 Running ✅,
+  Defender ON/Tamper ON; bekleyen reboot yok. Lab yine hazır.
+- **Yapılacak:** kurbanda Windows Update duraklat + Faz 2 izolasyon (kullanıcı onayıyla).
+
 <!-- Yeni oturumları buraya ekle. -->

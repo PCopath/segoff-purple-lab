@@ -122,10 +122,16 @@ işlem bitiminde ayrı bir doğrulama komutu çalıştır.
 **Gerçek:** VM'ler suspend'den geri geldi ve **çalışıyor** — `vmrun list` 3 VM, Windows `getGuestIPAddress`
 = .153, `test` oturumu Active. Kali .155 + GoPhish `active` (pid korunmuş). Sadece **VMware konsol ekranı uykuda**.
 - `vmrun captureScreen` 69 byte (boş) döndü = display framebuffer uykuda/render edilmemiş (OS ayakta).
-**Çözüm:** VMware Workstation'da Windows VM sekmesini/konsolunu aç → konsol içine **tıkla + bir tuşa bas
-veya fareyi oynat** → ekran uyanır. Gerekirse VM menüsü > **Send Ctrl+Alt+Del**.
-**Önleme (sunum günü):** VM'leri suspend yerine açık bırak; ya da erken aç ve konsolları uyandır.
-**Durum:** ✅ Anlaşıldı (veri/servis kaybı yok).
+**Denenen (İŞE YARAMADI):** konsola tıkla+tuş; ekran uyku zamanlayıcısını kapat (`powercfg`);
+`vmrun suspend` + `start gui` (resume). Konsol "vmware" logosu / siyah kaldı.
+**ÇÖZÜM (işe yaradı):** guest'e **soğuk (tam) yeniden başlatma** → `vmrun runProgramInGuest ...
+shutdown.exe /r /t 0 /f`. Boot sonrası konsol düzgün render etti (342 KB gerçek screenshot, masaüstü geldi).
+- Yan etki: restart sırasında Windows **bekleyen güncellemeleri** kurdu ("Working on updates" ~%93,
+  ~birkaç dk). Güncelleme bitince build 19045.6456, LibreOffice + Elastic Agent + Sysmon sağlam.
+**Önleme:** (1) VM'leri suspend yerine tam kapat/açık bırak; sunum günü erken aç. (2) Kurbanda
+**Windows Update'i duraklat** + Faz 2'de internet izolasyonu → hem tekrar güncelleme derdi olmaz hem
+de "kurban internete çıkmasın" şartı sağlanır.
+**Durum:** ✅ Çözüldü (soğuk reboot; veri/servis kaybı yok).
 
 ### #L4 — vmrun guest exec tuzakları   [tüm fazlar / otomasyon notu]  ✅
 **Belirti:** `runProgramInGuest` ile inline karmaşık komutlar exit 2/1 veriyor, çıktı dosyası oluşmuyor.
