@@ -1,0 +1,26 @@
+<!--
+  GoPhish e-posta şablonu — SADECE izole lab, kendi test kurbanına.
+  Genel "IT güvenlik güncellemesi" pretexti (gerçek kurum taklidi YOK).
+  Zararlı .xlsm eki GoPhish'te "Add Files" ile eklenir.
+  Konu (Subject) önerisi: "Güvenlik Güncellemesi — İşlem Gerekli"
+-->
+<html>
+  <body style="font-family:Segoe UI,Arial,sans-serif;color:#222;line-height:1.5">
+    <p>Merhaba {{.FirstName}},</p>
+
+    <p>BT Güvenlik ekibimiz bu hafta tüm çalışanların hesap ayarlarını gözden geçiriyor.
+       Ekteki <b>Guvenlik_Kontrol_Listesi.xlsm</b> dosyasını açıp kısa kontrol listesini
+       tamamlamanızı rica ederiz.</p>
+
+    <p>Dosyayı açtığınızda üstte bir uyarı çıkarsa, içeriği görüntülemek için
+       <b>"Enable Content / İçeriği Etkinleştir"</b> butonuna basmanız gerekir.</p>
+
+    <p>Alternatif olarak kontrol listesine buradan da ulaşabilirsiniz:
+       <a href="{{.URL}}">Güvenlik kontrol sayfası</a></p>
+
+    <p>Teşekkürler,<br>BT Güvenlik Ekibi</p>
+
+    <!-- Açılma takibi -->
+    {{.Tracker}}
+  </body>
+</html>

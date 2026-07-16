@@ -1,0 +1,24 @@
+# Gizli / lab-özel — repoya girmesin
+secrets.local
+*.secret
+smtp-credentials*.txt
+
+# Üretilen zararlı ikililer (repoda tutma; komutla yeniden üretilir)
+*.exe
+reverse.exe
+nc.exe
+hash.txt
+*.xlsm
+
+# Büyük / gereksiz
+rockyou.txt
+*.ova
+*.vmdk
+*.iso
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Ekran görüntüleri KALSIN (rapor kanıtı) — o yüzden evidence/ ignore edilmiyor.
