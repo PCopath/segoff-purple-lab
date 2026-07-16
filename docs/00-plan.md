@@ -43,9 +43,9 @@ oluşturacak (`artifacts/red/macro/libreoffice-macro.md`) + Kibana/GoPhish doğr
 - [x] 5.2 Payload hazır (sh.ps1 reverse shell + reverse.exe; HTTP servis `:8000`)
 - [ ] 5.3 GoPhish kampanyası (ilk test için atlandı; Delivery kanıtı için sonra)
 - [x] **5.4 Initial Access ✅** — .ods makro (WScript.Shell + cradle) → reverse shell (T1566.001+T1204.002+T1059.001+T1105)
-- [ ] 5.5 AV Evasion gösterildi (obfuscation / Set-MpPreference)
-- [ ] 5.6 Meterpreter oturumu açıldı (:9001)
-- [ ] 5.7 Post-exploitation — hashdump + John ile kırma
+- [x] **5.5 AV Evasion ✅** — Defender ham reverse.exe'yi yakaladı (Trojan:Win64/Meterpreter.AMTB + Behavior:...gen!A); Tamper scripted kapatmayı engelledi (T1562.001) → elle kapatıldı
+- [x] **5.6 Meterpreter ✅** — session 1 opened (:9001), sysinfo/getuid OK
+- [x] **5.7 Post-exploitation ✅** — getsystem (NT AUTHORITY\SYSTEM) + hashdump (T1003.002); John ile kırma sırada
 - [ ] 5.8 Persistence — Scheduled Task (+ alternatifler)
 - [ ] 5.9 Rastro gizleme — timestomp / clearev
 - **Kanıt:** `evidence/red/` (her adımın ekranı)

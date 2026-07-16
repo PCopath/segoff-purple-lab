@@ -29,6 +29,19 @@ Raporda her görüntüyü ilgili bölüme koy; altına 1-2 cümle + MITRE etiket
 > Defender'ın çift-katman tespitini (Blue Team) kanıtlıyor. Tespit adları: `Trojan:Win64/Meterpreter.AMTB`
 > (imza), `Behavior:Win32/Meterpreter.gen!A` (davranış).
 
+## 5.6 Meterpreter + 5.7 Post-exploitation (Defender kapalı — 3. parti)
+
+| Dosya (saat) | Ne gösteriyor | Rapor bölümü / MITRE | Durum |
+|--------------|---------------|----------------------|-------|
+| `...160454.png` | msfconsole: **Meterpreter session 1 opened** (9001) | §5.6 · Installation+C2 | ✅ Anahtar |
+| `...160708.png` | `meterpreter > sysinfo` (DESKTOP-MARIE3N, Win10 19045) | §5.7 · recon | ✅ İyi |
+| `...160741.png` | `getuid` → DESKTOP-MARIE3N\test | §5.7 | ✅ İyi |
+| `...160858.png` | `getprivs` (SeDebug/SeImpersonate...) | §5.7 | ✅ İyi |
+| `...161055.png` | **`getsystem` → NT AUTHORITY\SYSTEM + `hashdump`** (NTLM) | §5.7 · **T1003.002 + priv-esc** | ✅ **Altın kanıt** |
+
+> `test` NTLM: `0cb6948805f797bf2a82807973b89537` (=parola "test"); diğerleri `31d6...c089c0` = boş parola.
+> Sırada: John the Ripper ile `test` kırılacak (§5.7 kanıtı: `john --show`).
+
 ## Hâlâ eksik (ilerledikçe çekilecek)
 - [ ] §5.2 Payload: `msfvenom` komutu + `sh.ps1` + `python3 -m http.server 8000`
 - [ ] §5.3 GoPhish kampanyası (Delivery kanıtı: Sent/Opened/Clicked)

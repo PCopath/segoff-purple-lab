@@ -224,4 +224,22 @@ Meterpreter'ı çalıştırmak için yol seçimi:
   → Meterpreter → 5.7 hashdump/5.8 persistence tamamlansın. Rapora "gerçek senaryoda evasion" olarak yaz.
 - (C) İkisi birden: evasion'ı göster (A) + post-exploitation'ı tamamla (B). **En dolu rapor bu.**
 
+## 2026-07-16 — Oturum 2 (devam): 5.6 Meterpreter + 5.7 hashdump ✅ (Defender kapalı)
+**Faz:** 2 · **Sonuç:** tam Meterpreter zinciri + SYSTEM + SAM dump
+
+### Ne yapıldı
+- Kullanıcı Defender'ı elle kapattı (Tamper + Real-time OFF; reverse.exe karantinadan restore edildi).
+  Claude doğruladı: `RealTimeProtectionEnabled=False, IsTamperProtected=False`.
+- reverse.exe çalıştırıldı → 9001'e **Established** → **Meterpreter session 1 opened** (images `160454`).
+- 5.7: `sysinfo` / `getuid` (test) / `getprivs` (SeDebug, SeImpersonate...) → **`getsystem`** (Named Pipe
+  Impersonation) → `getuid` = **NT AUTHORITY\SYSTEM** → **`hashdump`** (images `161055`).
+  - NTLM: `test:...:0cb6948805f797bf2a82807973b89537` (parola muhtemelen "test"); Administrator/Guest/
+    DefaultAccount = `31d6...c089c0` (boş parola).
+- MITRE: T1055/priv-esc, **T1003.002** (SAM dump). AV: **T1562.001** (Defender elle kapatıldı, Tamper scripted'i engelledi).
+
+### Sırada
+- 5.7 devam: John the Ripper ile `test` hash'ini kır (`--format=NT`, rockyou).
+- Sonra 5.8 Persistence (Scheduled Task), 5.9 rastro gizleme (timestomp/clearev).
+- ⚠️ Bitince Defender'ı geri aç (5.9/temizlik) VEYA snapshot `saldiri-oncesi`'ne dön.
+
 <!-- Yeni oturumları buraya ekle. -->
