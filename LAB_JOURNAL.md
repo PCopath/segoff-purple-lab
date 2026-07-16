@@ -271,4 +271,26 @@ Meterpreter'ı çalıştırmak için yol seçimi:
 - **§8 — Kibana (Elastic):** Discover KQL threat hunting + en az 1 Security Rule (asıl puan). Veri zaten Elastic'te.
 - Sonra 7.6 saldırıyı durdurma + 5.9 clearev (finalde) + Faz 5 cleanup/revert.
 
+## 2026-07-16 — Oturum 3: §8 Kibana altyapı krizi + threat hunting ✅
+**Faz:** 4 (Blue/Kibana) · **Büyük mücadele, çözüldü**
+
+### Altyapı sorunları (rapor için altın "SIEM operasyonu" hikayesi)
+1. **ES OOM** (#L9): Elastic VM 4GB'a ES+Kibana+Fleet sığmadı, ES OOM-kill. RAM 6GB'a çıkarıldı (VM
+   power off → memsize 4096→6144 → aç). ES yellow.
+2. **Agent orphan** (#L10): kurbanın agent'ı Fleet'e kayıtlı değildi (ES/Fleet uzun ölü kalınca). ES'te
+   kurban verisi 0. **Re-enroll** ile (`elastic-agent enroll --force`) düzeldi → kurban online, backlog aktı.
+3. Kibana `192.168.4.152:5601`'de bind (localhost değil) — API çağrıları buna göre.
+
+### §8.A Discover threat hunting (ECS alanları, logs-*) — ✅ 4 sorgu, hepsi doğrulandı
+- `process.parent.name:"soffice.bin" and process.name:"powershell.exe"` → **17** (T1566.001 ⭐)
+- `process.command_line:*DownloadString*` → **84** (T1059.001/T1105)
+- `destination.port:9001 or 4443` → **8** (T1071, dest.ip=192.168.4.155)
+- `powershell.file.script_block_text:*Register-ScheduledTask*` → **10** (T1053.005)
+- Kanıtlar: images `204638/204848/205510/210000`. Repo `kibana-hunting-kql.md` doğrulanmış sorgularla güncellendi.
+
+### Sırada
+- **§8.B Security Rule** (zorunlu): `soffice.bin→powershell.exe` Custom query rule + MITRE T1566.001 +
+  canlı Alert tetikleme (.ods tekrar aç).
+- Sonra 7.6 saldırıyı durdurma, 5.9 clearev, Faz 5 cleanup/revert, rapor yazımı.
+
 <!-- Yeni oturumları buraya ekle. -->

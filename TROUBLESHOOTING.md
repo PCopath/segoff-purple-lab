@@ -161,6 +161,43 @@ reverse shell `nc 4443`'e bağlandı. **TAM ZİNCİR ÇALIŞIYOR.** ✅
 daha gerçekçi. Kali'de `sh.ps1` + `python3 -m http.server 8000` gerekli.
 **Durum:** ✅ Çözüldü (WScript.Shell + cradle). Bkz. `artifacts/red/macro/libreoffice-macro.md`.
 
+### #L9 — Elasticsearch OOM-kill (RAM yetersiz) → Kibana 503 + §8 verisi yok   [Faz 4 / §8]  ⏳→✅
+**Belirti:** Kibana `503`; ES `:9200` connection refused. Elastic VM'de
+`systemctl status elasticsearch` = **`failed (Result: oom-kill)`** (exit 137, sabah 04:35'ten beri).
+Bugünkü Windows index'leri (`sysmon_operational`, `powershell_operational`, `system.security`) **0 kayıt**;
+`soffice→powershell` count=0.
+**Neden:** Elastic VM'e **4GB** RAM ayrılmıştı; ES + Kibana + Fleet + metricbeat + OS bu RAM'e sığmadı →
+ES **OOM killer** tarafından öldürüldü. ES saldırı boyunca ölü olduğundan Elastic Agent telemetrisi
+ingest edilemedi (agent buffer'ı ~14 saatte düştü) → **§8 için hunt edilecek veri yok.**
+**Çözüm:**
+1. ES heap sınırla: `/etc/elasticsearch/jvm.options.d/heap.options` → `-Xms1g\n-Xmx1g`. (Tek başına yetmedi;
+   cluster RED, boş RAM 47MB.)
+2. **Elastic VM RAM'ini artır — asıl çözüm:** VM'i **TAM KAPAT** (⚠️ suspend'de RAM değişmez! resume→power off gerekir)
+   → `.vmx` içinde `memsize "4096" → "6144"` → aç. (Host 15.8GB; 6+2+2=10GB rahat sığdı.)
+3. Saldırıyı ES **açıkken tekrar tetikle** (`.ods` aç → macro → shell ...) → telemetri **canlı** Elastic'e
+   aksın → sonra §8 KQL hunting + Security Rule.
+**Ders (rapor/sunum):** SIEM under-provisioning + Elastic Agent buffer limitleri → merkezi tespitin
+çalışması için SIEM'in sağlıklı/kaynaklı olması şart.
+**Durum:** ✅ RAM 6GB'a çıkarıldı; ES açılışı + veri yeniden üretimi sürüyor.
+
+### #L10 — Kurbanın Elastic Agent'ı ES'e hiç veri göndermiyor → re-enroll   [Faz 4 / §8]  ✅
+**Belirti:** ES 6GB ile ayakta (yellow) ama Kibana'da kurban verisi yok. ES'te sadece Elastic VM'in
+(`kali-purple-mciber`) kendi verisi + eski örnek (`desktop-ppihkhg`, 2024). `desktop-marie3n` = 0 kayıt.
+Agent status: `fleet: FAILED (checkin to :8220 timeout)`. Fleet agents listesinde kurban **yok**.
+**Neden:** ES/Fleet Server uzun süre ölüydü; kurbanın agent'ı **orphan enrollment** durumuna düşmüş
+(Fleet onu tanımıyor, config eski). Bağlantı düzelse bile yeniden tanınmıyor.
+**Çözüm:**
+1. Fleet Server (`:8220`) + Kibana (`:5601`) ayağa geldi mi doğrula. **Not:** Kibana `localhost`'ta değil
+   `192.168.4.152:5601`'de dinliyor (API çağrılarında bu IP'yi kullan).
+2. Fleet enrollment token'ı al (Kibana API: `/api/fleet/enrollment_api_keys`) — kurbanın policy'si
+   **"Windows Policy"** (`windows` + `system` entegrasyonları var).
+3. Kurbanda **re-enroll:**
+   `elastic-agent enroll --url=https://192.168.4.152:8220 --enrollment-token=<TOKEN> --insecure --force`
+4. Sonuç: kurban Fleet'te **online**, backlog dahil telemetri ES'e aktı → `soffice→powershell=17`,
+   C2=1, ScheduledTask=7. §8 hunting çalıştı.
+**Ders:** SIEM/Fleet kesintisi agent'ı orphan bırakabilir; re-enroll temiz çözüm. Kibana IP-bind detayı.
+**Durum:** ✅ Çözüldü — kurban telemetrisi Elastic'te.
+
 ### #L4 — vmrun guest exec tuzakları   [tüm fazlar / otomasyon notu]  ✅
 **Belirti:** `runProgramInGuest` ile inline karmaşık komutlar exit 2/1 veriyor, çıktı dosyası oluşmuyor.
 **Neden/çözüm:**

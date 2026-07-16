@@ -64,6 +64,18 @@ Raporda her görüntüyü ilgili bölüme koy; altına 1-2 cümle + MITRE etiket
 | `...191023.png` | 7.4 `Get-ScheduledTask MyLoginTask` (Ready) + Action (sh.ps1) | §7.4 · **T1053.005** | ✅ |
 | `...191117.png` | 7.5 `Get-MpComputerStatus` + Defender **5007** olayları | §7.5 · **T1562.001** | ✅ (RealTime auto-re-enabled; 5007=config tamper kanıtı) |
 
+## §8.A BLUE TEAM — Kibana Discover threat hunting (ECS alanları)
+
+| Dosya (saat) | KQL sorgusu | Sonuç | MITRE |
+|--------------|-------------|-------|-------|
+| `...204638.png` | `process.parent.name : "soffice.bin" and process.name : "powershell.exe"` | 17 | **T1566.001** ⭐ (command_line + parent_command_line kolonlu) |
+| `...204848.png` | `process.command_line : *DownloadString*` | 84 | T1059.001 / T1105 |
+| `...205510.png` | `destination.port : 9001 or destination.port : 4443` | 8 | T1071 (dest.ip=192.168.4.155 kolonlu) |
+| `...210000.png` | `powershell.file.script_block_text : *Register-ScheduledTask*` | 10 | **T1053.005** |
+
+> Not: veri `logs-*` data view, `.ds-logs-windows.sysmon_operational-*` / `powershell_operational-*`.
+> ⚠️ Bu §8 ancak ES OOM + agent re-enroll düzeltilince çalıştı (bkz. TROUBLESHOOTING #L9/#L10).
+
 ## Hâlâ eksik (ilerledikçe çekilecek)
 - [ ] §5.2 Payload: `msfvenom` komutu + `sh.ps1` + `python3 -m http.server 8000`
 - [ ] §5.3 GoPhish kampanyası (Delivery kanıtı: Sent/Opened/Clicked)

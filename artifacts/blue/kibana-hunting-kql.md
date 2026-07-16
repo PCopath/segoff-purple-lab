@@ -4,11 +4,13 @@ Kibana ☰ > Discover > veri görünümü `logs-*` (veya `winlogbeat-*`) > zaman
 Her sorguyu sırayla çalıştır, **ekran görüntüsü al** → `evidence/blue-kibana/`.
 
 ```
-# 1) Phishing makro (T1566.001) — LibreOffice'in powershell doğurması
-winlog.event_id:1 and process.name:powershell.exe and process.parent.name:soffice.bin
+# ✅ CANLI DOĞRULANMIŞ SORGULAR (2026-07-16, logs-* data view, ECS alanları):
 
-# 2) Gizli / base64 PowerShell exec (T1059.001 + T1027)
-process.name:powershell.exe and (process.command_line:*Hidden* or process.command_line:*EncodedCommand*)
+# 1) Phishing makro (T1566.001) — LibreOffice'in powershell doğurması   [17 sonuç]
+process.parent.name : "soffice.bin" and process.name : "powershell.exe"
+
+# 2) PowerShell cradle (T1059.001 + T1105) — indir-çalıştır   [84 sonuç]
+process.command_line : *DownloadString*
 
 # 3) C2 bağlantısı — reverse shell portları
 destination.port:9001 or destination.port:4443 or destination.port:4444
