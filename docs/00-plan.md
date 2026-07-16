@@ -37,12 +37,12 @@ Faz 1: Lab kurulumu ──► Faz 2: Saldırı ──► Faz 3+4: Tespit ──�
 **Faz 1 sonucu:** ✅ Lab hazır. Sıradaki = Faz 2 (saldırı), ama önce kullanıcı .ods'yi LibreOffice'te
 oluşturacak (`artifacts/red/macro/libreoffice-macro.md`) + Kibana/GoPhish doğrulamaları.
 
-## Faz 2 — Red Team (saldırı)  ⬜
+## Faz 2 — Red Team (saldırı)  🔄
 **Playbook:** `docs/02-red-team.md` · **Rapor bölümü:** Descrição do ataque
-- [ ] 5.1 Listener kuruldu (multi/handler, migrate)
-- [ ] 5.2 Payload üretildi (msfvenom reverse.exe) + HTTP servis
-- [ ] 5.3 GoPhish kampanyası hazır (5 parça) ve launch edildi
-- [ ] 5.4 Initial Access — kurban makroyu açtı (T1566.001)
+- [x] 5.1 Listener kuruldu (`nc -lvnp 4443` — düz TCP reverse shell; Meterpreter değil)
+- [x] 5.2 Payload hazır (sh.ps1 reverse shell + reverse.exe; HTTP servis `:8000`)
+- [ ] 5.3 GoPhish kampanyası (ilk test için atlandı; Delivery kanıtı için sonra)
+- [x] **5.4 Initial Access ✅** — .ods makro (WScript.Shell + cradle) → reverse shell (T1566.001+T1204.002+T1059.001+T1105)
 - [ ] 5.5 AV Evasion gösterildi (obfuscation / Set-MpPreference)
 - [ ] 5.6 Meterpreter oturumu açıldı (:9001)
 - [ ] 5.7 Post-exploitation — hashdump + John ile kırma

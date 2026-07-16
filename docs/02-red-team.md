@@ -64,8 +64,11 @@ Users&Groups → Campaign**. Adım adım: `artifacts/red/gophish/campaign-setup.
 > ⚠️ **Bu labda kurbanda MS Office YOK** → ek = **makrolu LibreOffice Calc (`.ods`)**.
 > Tam yönerge + hazır makro (base64 payload dahil): **`artifacts/red/macro/libreoffice-macro.md`**.
 
-Ek = `.ods`. Kurban **"Enable Macros"** der → LibreOffice Basic `OnOpen` makrosu gizli PowerShell
-reverse shell'i `-EncodedCommand` (base64) ile tetikler. PowerShell'i doğuran süreç = **`soffice.bin`**.
+Ek = `.ods`. Kurban **"Enable Macros"** der → LibreOffice Basic `OnOpen` makrosu, **`WScript.Shell`**
+ile gizli PowerShell başlatır; PowerShell Kali'nin web sunucusundan (`:8000/sh.ps1`) reverse shell'i
+indirip **bellekte çalıştırır** (download cradle, **T1105**). PowerShell'i doğuran süreç = **`soffice.bin`**.
+> ⚠️ **ÖNEMLİ (test edilerek bulundu, #L8):** LibreOffice Basic `Shell()` bu Windows kurulumunda process
+> başlatamadı; **`WScript.Shell.Run` şart**. Ayrıca uzun base64'ü makroya gömmek yerine cradle kullan.
 İlk shell için Kali'de netcat dinleyici (port 4443): `nc -lvnp 4443`.
 Kurban açınca → makro → gizli PowerShell saldırgana bağlanır → **Initial Access + Execution**.
 (Office olsaydı: VBA `Workbook_Open`, parent `EXCEL.EXE` — referans: `artifacts/red/macro/ThisWorkbook.vba`.)

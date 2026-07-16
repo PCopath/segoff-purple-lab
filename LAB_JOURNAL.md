@@ -179,4 +179,26 @@ Kayıt formatı:
 - **Faz 5 geri dönüş:** 3 VM'i `saldiri-oncesi`'ne revert → temiz "silahlı ama ateşlenmemiş" hâl.
   (Rapordaki "reverter a máquina ao seu estado inicial" için birincil yol.)
 
+## 2026-07-16 — Oturum 2 (devam): INITIAL ACCESS ÇALIŞIYOR ✅ (5.4)
+**Faz:** 2 · **Sonuç:** LibreOffice makro → reverse shell tam zinciri kuruldu
+
+### Ne oldu
+- `.ods` makro tetiklenmesinde uzun bir hata ayıklama yapıldı (detay: TROUBLESHOOTING **#L8** — raporda
+  "sorun-çözüm" için birebir kullanılacak). Özet zincir: payload OK → ağ/nc OK → Defender/AMSI blok YOK →
+  olay bağlama (dom:load, location=document) OK → makro tetikleniyor (MsgBox) → **suçlu: LibreOffice
+  `Shell()` process başlatamıyor.**
+- **Çözüm:** makroda `Shell()` yerine **`WScript.Shell.Run`** + payload'ı **download cradle** (T1105) ile
+  Kali `:8000/sh.ps1`'ten çek. `.ods` açılınca (Enable Macros) makro çalıştı →
+  `connect ... [192.168.4.153] ... PS>` → **reverse shell bağlandı.** 🎯
+- Repo güncellendi: `artifacts/red/macro/libreoffice-macro.md` (çalışan sürüm — WScript.Shell + cradle +
+  sh.ps1 + .ods adımları), TROUBLESHOOTING #L8.
+
+### Rehber karşılığı
+- 5.1 Listener (nc 4443) ✅ · 5.2 Payload (sh.ps1 @ :8000) ✅ · **5.4 Initial Access ✅**
+  (T1566.001 + T1204.002 + T1059.001 + T1105).
+
+### Sırada
+- Shell'i kullan (whoami/hostname) → sonra **5.6 Meterpreter'a yükseltme** + **5.7 hashdump** (Metasploit).
+- Kanıt: `evidence/red/` — nc bağlantı ekranı, whoami çıktısı alınacak.
+
 <!-- Yeni oturumları buraya ekle. -->
