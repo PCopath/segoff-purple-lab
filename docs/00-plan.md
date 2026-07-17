@@ -64,7 +64,7 @@ oluşturacak (`artifacts/red/macro/libreoffice-macro.md`) + Kibana/GoPhish doğr
 **Playbook:** `docs/04-blue-team-kibana.md` · **Rapor bölümü:** Deteção no Kibana
 - [x] 8.A Discover threat hunting — **4 KQL** doğrulandı (soffice→ps 17, DownloadString 84, C2 8, ScheduledTask 10)
 - [x] **8.B Security Rule ✅** — `T1566.001 - LibreOffice Macro Spawns PowerShell` (High/73, custom query)
-- [x] **Saldırı tekrar → Alert tetiklendi ✅** — 1 High alert, host desktop-marie3n
+- [x] **Saldırı tekrar → Alert tetiklendi ✅** — **3 High alert** (T1566.001 ×2 + T1071 ×1), host desktop-marie3n
 - [ ] (Ops.) Ek kurallar + MITRE ATT&CK Coverage ekranı — zenginlik için
 - ⚙️ Altyapı: ES OOM→6GB (#L9) + agent re-enroll (#L10) çözüldü
 - **Kanıt:** `evidence/blue-kibana/`
