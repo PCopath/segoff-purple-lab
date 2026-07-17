@@ -77,7 +77,8 @@ oluşturacak (`artifacts/red/macro/libreoffice-macro.md`) + Kibana/GoPhish doğr
 ## Faz 6 — Rapor yazımı  ✅
 **Playbook:** `docs/06-report-guide.md`
 - [x] **7 bölüm İngilizce rapor** yazıldı: `report/SegOff_Purple_Report.docx` (21 sayfa)
-- [x] Topoloji + Kill Chain şemaları + 22 seçili ekran görüntüsü + MITRE tablosu gömülü
+- [x] Topoloji + Kill Chain şemaları + 24 seçili ekran görüntüsü + MITRE tablosu gömülü
+- [x] **İçerik zenginleştirildi** (her bölüme teknik derinlik paragrafları) + §3.2 obfuscation/base64 notu (T1027) + davranışsal AV figürü; sayfa boşlukları giderildi (bölüm sayfa-kırılımları kaldırıldı, keepNext başlıklar)
 - [x] **§3.3 Delivery — GoPhish Phishing Campaign** eklendi (4 GoPhish figürü: attachment-block, email, landing, dashboard); §3.4 Initial Access ayrıldı; figürler otomatik numaralı
 - [x] PDF önizleme: `report/SegOff_Purple_Report_preview.pdf`
 - [ ] Kullanıcı: öğrenci numarasını doldur → Word'de gözden geçir → PDF export → Moodle
