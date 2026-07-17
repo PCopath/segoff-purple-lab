@@ -85,6 +85,7 @@ oluşturacak (`artifacts/red/macro/libreoffice-macro.md`) + Kibana/GoPhish doğr
 
 ## Faz 7 — Sunum provası  ⬜
 **Playbook:** `docs/07-presentation.md`
+- [x] **Canlı demo snapshot alındı:** `sunum-demo-2026-07-17` (3 VM'de de, bellek dahil). Sunumda Snapshot Manager → bu snapshot'a **Go To** → her şey çalışır hâlde gelir. (Eski `saldiri-oncesi`/`temiz-*`'a dönme!)
 - [ ] 15 dk slayt akışı hazır
 - [ ] Canlı demo yedeği (ekran kaydı/GIF) alındı
 - [ ] `docs/08-exam-qa.md` sorularına çalışıldı
