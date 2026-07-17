@@ -41,7 +41,7 @@ oluşturacak (`artifacts/red/macro/libreoffice-macro.md`) + Kibana/GoPhish doğr
 **Playbook:** `docs/02-red-team.md` · **Rapor bölümü:** Descrição do ataque
 - [x] 5.1 Listener kuruldu (`nc -lvnp 4443` — düz TCP reverse shell; Meterpreter değil)
 - [x] 5.2 Payload hazır (sh.ps1 reverse shell + reverse.exe; HTTP servis `:8000`)
-- [ ] 5.3 GoPhish kampanyası (ilk test için atlandı; Delivery kanıtı için sonra)
+- [x] **5.3 GoPhish kampanyası ✅** — kendi Gmail SMTP relay'i (App Password, :587) ile gerçek kampanya. Attempt 1: `.ods` eki (T1566.001) → Gmail bloklu (`552 5.7.0`, #L11 bulgusu). Attempt 2: link (T1566.002) → **Sent/Opened/Clicked = 1/1/1**. Eğitici landing page (kimlik toplamıyor). Kanıt: `images/` 2026-07-17 015231/015709/015801/015827
 - [x] **5.4 Initial Access ✅** — .ods makro (WScript.Shell + cradle) → reverse shell (T1566.001+T1204.002+T1059.001+T1105)
 - [x] **5.5 AV Evasion ✅** — Defender ham reverse.exe'yi yakaladı (Trojan:Win64/Meterpreter.AMTB + Behavior:...gen!A); Tamper scripted kapatmayı engelledi (T1562.001) → elle kapatıldı
 - [x] **5.6 Meterpreter ✅** — session 1 opened (:9001), sysinfo/getuid OK
@@ -76,8 +76,9 @@ oluşturacak (`artifacts/red/macro/libreoffice-macro.md`) + Kibana/GoPhish doğr
 
 ## Faz 6 — Rapor yazımı  ✅
 **Playbook:** `docs/06-report-guide.md`
-- [x] **7 bölüm İngilizce rapor** yazıldı: `report/SegOff_Purple_Report.docx` (19 sayfa)
-- [x] Topoloji + Kill Chain şemaları + 18 seçili ekran görüntüsü + MITRE tablosu gömülü
+- [x] **7 bölüm İngilizce rapor** yazıldı: `report/SegOff_Purple_Report.docx` (21 sayfa)
+- [x] Topoloji + Kill Chain şemaları + 22 seçili ekran görüntüsü + MITRE tablosu gömülü
+- [x] **§3.3 Delivery — GoPhish Phishing Campaign** eklendi (4 GoPhish figürü: attachment-block, email, landing, dashboard); §3.4 Initial Access ayrıldı; figürler otomatik numaralı
 - [x] PDF önizleme: `report/SegOff_Purple_Report_preview.pdf`
 - [ ] Kullanıcı: öğrenci numarasını doldur → Word'de gözden geçir → PDF export → Moodle
 

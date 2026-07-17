@@ -215,3 +215,19 @@ Agent status: `fleet: FAILED (checkin to :8220 timeout)`. Fleet agents listesind
 **Çözüm:** `sudo apt-get install -y netcat-traditional socat` → `nc` (`/usr/bin/nc`, v1.10) + socat geldi.
 Artık `nc -lvnp 4443` çalışıyor. (netcat-traditional `-e` seçeneğini de verir → persistence bind-shell için lazım.)
 **Durum:** ✅ Kuruldu.
+
+### #L11 — GoPhish Gmail Sending Profile: `555 5.5.2 Syntax error, cannot decode response`   [Faz 2 / Delivery]  ✅
+**Belirti:** Sending Profile (Gmail SMTP) → *Send Test Email* → Gmail (`gsmtp`) `555 5.5.2 Syntax error,
+cannot decode response` döndürüyor. Hata `gsmtp`'den geldiği için bağlantı sağlam (Kali→Gmail OK); sorun
+kimlik/komut çözümlemesinde.
+**Denenen:** Port `465`→`587` (STARTTLS) tek başına çözmedi.
+**Kök neden + çözüm (birlikte):**
+- **App Password** kullanılmalı (normal Gmail şifresi değil; 2FA açık olmalı) ve GoPhish'e **boşluksuz**
+  (16 karakter bitişik) yapıştırılmalı — Google `abcd efgh ijkl mnop` diye boşluklu gösterir, boşluklar
+  AUTH base64'ünü bozup "cannot decode response" ürettiriyordu.
+- **Host** = `smtp.gmail.com:587`, **Ignore Certificate Errors** ✅.
+- **SMTP From** düz adres (`balci42tr@gmail.com`) — display-name'siz sadeleştirildi.
+- Sonuç: *Send Test Email* → "Email Sent Successfully", test maili gelen kutusuna düştü ✅.
+**Rapor notu:** Delivery (§3.3) — GoPhish kendi Gmail'imizle gerçek SMTP relay üzerinden gönderim yapacak
+şekilde yapılandırıldı (hocanın yöntemi). MITRE T1566.002 (Spearphishing Link).
+**Durum:** ✅ Çözüldü.

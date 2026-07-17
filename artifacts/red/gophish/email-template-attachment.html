@@ -1,0 +1,24 @@
+<!--
+  GoPhish Email Template — Spearphishing ATTACHMENT (T1566.001)
+  Eke (Security Checklist.ods) yönlendiren lure. GoPhish'te "Add Files" ile .ods eklenir.
+  Subject: Action required: Complete the IT Security Checklist
+  Değişkenler: {{.FirstName}} = hedef adı, {{.Tracker}} = açılma takibi (tracking pixel).
+-->
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+</head>
+<body style="font-family:Segoe UI,Arial,sans-serif;color:#1a2233;font-size:14px;">
+  <p>Dear {{.FirstName}},</p>
+  <p>As part of our quarterly security review, all employees must complete the
+  attached <strong>IT Security Checklist</strong> before the end of the day.</p>
+  <p>Please <strong>open the attached document</strong> (<em>Security Checklist.ods</em>)
+  and, if prompted, click <strong>&ldquo;Enable Content&rdquo;</strong> to load the
+  interactive form. Fill it in and confirm completion with your team lead.</p>
+  <p>Failure to complete this checklist may result in temporary suspension of your
+  network access.</p>
+  <p>Thank you for helping us keep the organization secure.</p>
+  <p>Best regards,<br>IT Security Team</p>
+  {{.Tracker}}
+</body>
+</html>
