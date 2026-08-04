@@ -1,108 +1,81 @@
-# SegOff Purple Lab — GoPhish + Metasploit saldırısı ve Windows/Kibana ile tespiti
+# SegOff Purple Lab
 
-**Ders:** Segurança Ofensiva (MCiber — Mestrado em Cibersegurança)
-**Docente:** José Carlos Fonseca
-**Tür:** Bireysel sınav projesi (2. sunum yerine geçer) · Ağırlık: %100
-**Yaklaşım:** Purple Team — kendi saldırını kur, sonra kendi saldırını yakala.
+An isolated purple-team coursework lab that demonstrates an end-to-end phishing and reverse-shell attack simulation, followed by host and SIEM detection with Windows, Sysmon, Elastic Agent, Elasticsearch, and Kibana.
 
-Bu repo, projenin **tek referans noktası**: planı, adım adım playbook'ları, hazır saldırı/tespit
-artifact'larını, kanıt (ekran görüntüsü) klasörlerini, rapor iskeletini ve — en önemlisi —
-**yaptıklarımızı ve karşılaştığımız hataları/çözümlerini** kaydeden canlı bir günlük içerir.
+**Course:** Segurança Ofensiva, Master's in Cybersecurity  
+**Project type:** Individual examination project  
+**Approach:** Build the attack in a controlled environment, collect evidence, detect every important stage, and document practical mitigations.
 
----
+> All activity in this repository was performed against disposable virtual machines in a host-only lab network. Do not use the offensive material against systems you do not own or have explicit permission to test.
 
-## Rollerin bölüşümü (kim ne yapıyor)
+## Final deliverables
 
-| İş | Kim yapar |
-|----|-----------|
-| Playbook, komut, config, macro, rapor, sunum, KQL/Security Rule metinleri | **Claude** (bu repo) |
-| VM'leri açmak, VMware ağını ayarlamak | Sen (Claude `vmrun` ile yardımcı olabilir) |
-| Kibana / GoPhish web panelinde tıklamak, Excel'de "Enable Content" | Sen (interaktif, VM içinde) |
-| Her adımın ekran görüntüsünü almak | Sen → `evidence/` klasörüne |
-| Sonuçları/hataları geri bildirmek | Sen → Claude günlüğe işler |
+The reviewed release files are indexed in [PUBLIC_RELEASE.md](PUBLIC_RELEASE.md):
 
-> Claude bu Windows host'unda çalışıyor; VM'lerin **içindeki** GUI'lere (Kibana, GoPhish, Excel)
-> tıklayamaz. `vmrun` ile VM açma/kapama ve VM içinde **interaktif olmayan** komut çalıştırma
-> (msfvenom, systemctl kontrolü, dosya kopyalama) yapılabilir — bunu Faz 1'de test edeceğiz.
+- English report in PDF and DOCX formats
+- Custom-design English report source
+- Concise 12-slide presentation
+- Detailed 54-slide presentation with code notes
 
----
+## Scenario
 
-## Lab topolojisi (izole — Host-only 192.168.4.0/24)
+The exercise models a realistic initial-access and detection workflow:
 
-| VM (.vmx) | Rol | IP (hedef) | Giriş | Üstünde ne çalışır |
-|-----------|-----|-----------|-------|--------------------|
-| `D:\Virtual Machines\Purple MCiber.vmx` | 🔴 Saldırgan Kali | **192.168.4.155** | kali / kali | Metasploit, msfvenom, GoPhish (kurulacak), Python HTTP, John |
-| `D:\Virtual Machines\Windows 10 x64 MCiber.vmx` | 🪟 Kurban | **192.168.4.153** | test / test | Office 2016, Sysmon, Elastic Agent + Defend |
-| `D:\Virtual Machines\Elastic purple.vmx` | 🔵 SIEM | **192.168.4.152** | kali / kali · Kibana: elastic / elastic | Elasticsearch + Kibana + Fleet |
+1. A controlled phishing campaign is prepared with GoPhish.
+2. A LibreOffice Calc document demonstrates user-triggered initial access inside the lab.
+3. PowerShell retrieves a staged script from the attacker VM.
+4. Metasploit receives the reverse-shell session.
+5. Sysmon and Windows event logs capture process and script activity.
+6. Elastic Agent forwards telemetry to Elasticsearch.
+7. Kibana queries and a detection rule identify the attack chain.
+8. The report maps the evidence to MITRE ATT&CK and recommends mitigations.
 
-> ✅ Kurulum tamamlandı: Kali statik **.155**'e çekildi, GoPhish + Metasploit hazır, kurbanda
-> Elastic Agent + Sysmon çalışıyor, iki snapshot alındı (`temiz-baslangic`, `temiz-lab-hazir`).
->
-> 🔑 **Initial-access vektörü:** Kurbanda MS Office **yok** → phishing eki olarak **LibreOffice Calc
-> (.ods) makrosu** kullanıyoruz. Aynı MITRE (T1566.001/T1204.002/T1059.001); PowerShell'i doğuran
-> süreç `EXCEL.EXE` yerine **`soffice.bin`**. Tüm detection artifact'ları buna göre güncellendi.
+## Lab topology
 
----
+The original environment used three host-only virtual machines:
 
-## Repo haritası
+| System | Role | Main components |
+|---|---|---|
+| Kali Linux | Attacker simulation | GoPhish, Metasploit, msfvenom, HTTP staging |
+| Windows 10 | Lab endpoint | LibreOffice, Sysmon, Elastic Agent, Microsoft Defender |
+| Elastic Stack | Detection platform | Elasticsearch, Kibana, Fleet, detection rules |
 
-```
+The private IP addresses and sample credentials referenced in screenshots and notes belong only to these disposable lab machines.
+
+## Repository structure
+
+```text
 segoff-purple-lab/
-├── README.md                  ← buradasın
-├── LAB_JOURNAL.md             ← her oturumda ne yaptık (canlı günlük)
-├── TROUBLESHOOTING.md         ← karşılaşılan hatalar + çözümleri
-├── docs/                      ← adım adım playbook'lar (projenin beyni)
-│   ├── 00-plan.md             ← faz planı + ilerleme takibi
-│   ├── 01-lab-setup.md        ← 3 VM + ağ kurulumu (ŞU AN buradan başla)
-│   ├── 02-red-team.md         ← saldırının tam akışı (Descrição do ataque)
-│   ├── 03-blue-team-windows.md← Windows'ta tespit + saldırıyı durdurma
-│   ├── 04-blue-team-kibana.md ← Kibana threat hunting + Security Rule
-│   ├── 05-mitigations.md      ← önlemler (davranışsal + teknik)
-│   ├── 06-report-guide.md     ← rapor bölüm bölüm ne yazılacak
-│   ├── 07-presentation.md     ← 15 dk sunum planı
-│   ├── 08-exam-qa.md          ← sınavda çıkabilecek sorular + cevaplar
-│   └── 09-mitre-killchain.md  ← MITRE ATT&CK + Kill Chain eşleme tabloları
-├── artifacts/                 ← kullanıma hazır dosyalar (komut, macro, html, rule)
-│   ├── red/                   ← saldırı tarafı
-│   └── blue/                  ← savunma tarafı
-├── evidence/                  ← ekran görüntüleri (rapor kanıtı) — faz faz klasörler
-├── report/                    ← rapor iskeleti/taslağı
-└── checklists/                ← teslim öncesi kontrol listesi
+├── README.md
+├── PUBLIC_RELEASE.md
+├── LAB_JOURNAL.md
+├── TROUBLESHOOTING.md
+├── docs/                 # Planning, attack, detection, mitigation, and exam notes
+├── artifacts/
+│   ├── red/              # Controlled attack-side scripts and templates
+│   └── blue/             # Detection queries and defensive rules
+├── evidence/             # Screenshots and event evidence
+├── images/               # Report and presentation figures
+├── report/               # Final reports and presentations
+└── checklists/           # Delivery and validation checklists
 ```
 
----
+## Detection coverage
 
-## Nasıl kullanılır
+The blue-team portion focuses on evidence that remains useful even when payload names or file hashes change:
 
-1. **Plan:** `docs/00-plan.md` — hangi fazdayız, sırada ne var.
-2. **Çalış:** İçinde bulunduğun fazın playbook'unu aç (`docs/01..08`), adımları uygula.
-3. **Kanıtla:** Her teknik adımın ekran görüntüsünü `evidence/<faz>/` içine at.
-4. **Kaydet:** Yaptığını / hata aldıysan Claude'a söyle → `LAB_JOURNAL.md` ve
-   `TROUBLESHOOTING.md`'ye işlenir.
-5. **Yaz:** Faz bittikçe `docs/06-report-guide.md` üzerinden rapor bölümünü doldur.
+- Suspicious parent-child process relationships
+- PowerShell script-block logging
+- Network retrieval from an unusual process
+- Persistence-related task creation
+- Microsoft Defender configuration changes
+- Correlated endpoint events in Kibana
+- A reusable Elastic detection rule and alert evidence
 
----
+## MITRE ATT&CK coverage
 
-## Durum panosu
+The documented chain includes techniques associated with phishing attachments, user execution, command and scripting interpreters, ingress tool transfer, command-and-control traffic, persistence, and impairment of defences. Exact mappings and evidence references are provided in the project documentation and final report.
 
-| Faz | Durum |
-|-----|-------|
-| 0. Repo + plan kurulumu | ✅ Tamam |
-| 1. Lab kurulumu (ağ + 3 VM) | ✅ Tamam (3 VM .152/.153/.155, snapshot'lar, GoPhish+MSF, LibreOffice kuruldu) |
-| 2. Red Team (saldırı) | ⬜ Bekliyor |
-| 3. Blue Team — Windows tespit | ✅ 7.1–7.5 (C2, Sysmon soffice→ps, 4104, MyLoginTask, Defender 5007) |
-| 4. Blue Team — Kibana tespit + Rule | ✅ 8.A (4 KQL) + 8.B Security Rule → Alert tetiklendi |
-| 5. Makineyi eski haline getirme | ⬜ Bekliyor |
-| 6. Rapor yazımı | ✅ `report/SegOff_Purple_Report.docx` (İngilizce, 19 sayfa, şemalar+görüntüler) |
-| 7. Sunum provası | ⬜ Bekliyor (docs/07 + docs/08 hazır) |
+## Responsible use
 
-Güncel ayrıntılı durum: `docs/00-plan.md`.
-
----
-
-## ⚠️ Etik / kapsam
-
-Tüm saldırı adımları **yalnızca kendi izole lab VM'lerinde** çalıştırılır. Ağ Host-only'dır;
-kurban makine gerçek ağa/internete çıkmaz. Bu bir eğitim/ders projesidir; amaç saldırıyı öğrenip
-onu **tespit etmeyi** göstermektir (Purple Team). Phishing landing page'i bilinçli olarak
-**farkındalık/eğitim** temalı tutulur (gerçek bir kurumu taklit etmez).
+The offensive artifacts are included so defenders can understand and reproduce the telemetry in an isolated environment. They are not intended for deployment on public networks or third-party systems. Always obtain written authorization and use dedicated lab infrastructure.
