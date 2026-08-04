@@ -21,4 +21,17 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
+# Local QA outputs and intermediate report/presentation versions
+~$*
+tmp/
+report/*before*.docx
+report/custom.pdf
+report/*_ZOOM.pptx
+report/*_EXPANDED_ZOOM*.pptx
+report/*_IMAGE_STORY.pptx
+report/*_IMAGE_STORY_NATURAL_NOTES.pptx
+report/*_IMAGE_STORY_CODE_EXPLAINED.pptx
+report/*_IMAGE_STORY_DETAILED_CODE_NOTES.pptx
+report/*_IMAGE_STORY_DETAILED_CODE_NOTES_V2.pptx
+
 # Ekran görüntüleri KALSIN (rapor kanıtı) — o yüzden evidence/ ignore edilmiyor.
